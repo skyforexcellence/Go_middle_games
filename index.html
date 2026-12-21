@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>圍棋死活題 App｜一級至一段</title>
+<title>圍棋中盤攻防 App｜一級至一段</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -139,11 +139,11 @@
 <body>
 <div class="wrap">
   <header class="hero">
-    <h1>圍棋死活題 <span class="y">一級至一段</span></h1>
-    <p>黑先做活、殺棋、對殺——12 道精選題目，點交叉點落子，白棋會自動應招。諗清楚先落，錯步會退回畀你再試。</p>
+    <h1>圍棋中盤攻防 <span class="y">一級至一段</span></h1>
+    <p>三章十二個互動課題：第一章搵急所、第二章練手筋、第三章學技巧。點交叉點落子，白棋會自動應招；諗清楚先落，錯步會退回畀你再試。</p>
     <div class="chips">
-      <span class="chip">題目 <strong>12 題</strong></span>
-      <span class="chip">程度 <strong>1 級 – 1 段</strong></span>
+      <span class="chip">課題 <strong>12 個</strong></span>
+      <span class="chip">三章 <strong>急所・手筋・技巧</strong></span>
       <span class="chip">已解 <strong id="chipSolved">0 / 12</strong></span>
       <span class="chip">連對 <strong id="chipStreak">0</strong></span>
     </div>
@@ -187,27 +187,27 @@
       </div>
     </section>
 
-    <aside class="card panel" aria-label="題目列表">
-      <h2>題目列表</h2>
+    <aside class="card panel" aria-label="課題列表">
+      <h2>課題列表</h2>
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      <p class="progress-text" id="progressText">已解 0 / 12 題（進度只保留喺今次開啟）</p>
-      <div class="filters" id="filters" role="group" aria-label="篩選題目">
+      <p class="progress-text" id="progressText">已解 0 / 12 個課題（進度只保留喺今次開啟）</p>
+      <div class="filters" id="filters" role="group" aria-label="篩選課題">
         <button class="fbtn on" type="button" data-f="all">全部</button>
         <button class="fbtn" type="button" data-f="一級">一級</button>
         <button class="fbtn" type="button" data-f="一段">一段</button>
-        <button class="fbtn" type="button" data-f="做活">做活</button>
-        <button class="fbtn" type="button" data-f="殺棋">殺棋</button>
-        <button class="fbtn" type="button" data-f="對殺">對殺・吃子</button>
+        <button class="fbtn" type="button" data-f="急所">第一章・急所</button>
+        <button class="fbtn" type="button" data-f="手筋">第二章・手筋</button>
+        <button class="fbtn" type="button" data-f="技巧">第三章・技巧</button>
       </div>
       <div class="plist" id="plist"></div>
-      <p class="side-note">做題貼士：先數氣，再搵眼形要點。見到三目、四目、五目嘅眼形，諗下邊一點係「要點」；見到對方氣緊，諗下撲入、接不歸同倒脫靴。</p>
+      <p class="side-note">做題貼士：先睇邊串棋薄、邊度係連接點同出路口。攻擊唔一定打吃，封路、斷連、奪要點往往更先手。</p>
     </aside>
   </div>
 
   <details class="how">
     <summary>點玩？</summary>
     <ul>
-      <li>全部題目都係<strong>黑先</strong>：點（撳）棋盤交叉點落黑子。</li>
+      <li>全部課題都係<strong>黑先攻防</strong>：點（撳）棋盤交叉點落黑子。</li>
       <li>落啱，白棋會自動應招，你再落下一手，直至完成正解路線。</li>
       <li>落錯唔會扣分，棋子會退回，畀你再諗；用「提示」會閃示要點位置。</li>
       <li>「睇答案」會自動行一次正解路線，之後顯示解說。</li>
@@ -216,17 +216,18 @@
   </details>
 
   <section class="tips">
-    <h2>要點速記</h2>
-    <p class="sub">一級至一段最常出現嘅四種棋形思維。</p>
+    <h2>中盤攻防心法</h2>
+    <p class="sub">三章課題背後，最常用嘅四個判斷。</p>
     <div class="tip-grid">
-      <div class="tip a"><h3>三目眼形</h3><p>直三、曲三嘅要點喺中間／轉角位：自己佔住就分到兩眼，對方佔住就得返一隻眼。</p></div>
-      <div class="tip b"><h3>五目死形</h3><p>刀把五、梅花五都係死形。搵到要點一落，對方提子之後只會剩返死形，唔使行到尾。</p></div>
-      <div class="tip c"><h3>接不歸</h3><p>唔好急住斷對方：打吃之後對方連返嚟仍然係打吃狀態，成串一齊提走。</p></div>
-      <div class="tip d"><h3>倒脫靴</h3><p>先送幾子畀對方提，提完之後對方氣緊，再喺空位打吃反提——捨子取勢。</p></div>
+      <div class="tip a"><h3>急所先行</h3><p>連接點、眼形要點、出路口，通常得一個。搶先佔住急所，對方整唔到形，攻擊就成功一半。</p></div>
+      <div class="tip b"><h3>封路勝打吃</h3><p>貼身打吃往往幫對方逃走。鎮頭、飛封、夾攻先封出路同援軍，之後再收氣，先係正確次序。</p></div>
+      <div class="tip c"><h3>手筋斷薄形</h3><p>挖斷、點入、雙打吃都係攻擊斷點。見到斜連、虎口、薄形，先搵共同斷點，唔好逐隻子追。</p></div>
+      <div class="tip d"><h3>棄子要轉換</h3><p>死子唔好死守。棄子換到提子、厚勢、先手或者實地，就係轉換得利；先手逼應，自己整形一樣贏。</p></div>
     </div>
   </section>
 
   <footer>
+    章節主題參考《圍棋中盤攻防》；棋圖與文字為原創教學內容。<br>
     色調參考 <a href="https://skyforexcellence.com" target="_blank" rel="noopener">卓星教育 Sky for Excellence</a>。<br>
     公開版網址：<a href="https://skyforexcellence.github.io/Go_middle_games" target="_blank" rel="noopener">skyforexcellence.github.io/Go_middle_games</a>
   </footer>
@@ -250,94 +251,68 @@ function lin(steps){
 function merge(){ var o={}; for(var i=0;i<arguments.length;i++){ var t=arguments[i]; for(var k in t) o[k]=t[k]; } return o; }
 
 var PROBLEMS=[
-{title:"曲三要點",level:"一級",cat:"做活",stars:1,goal:"黑先做活",
- rows:["BBBBW..","B..BW..","B.BBW..","BBBWW..","WWWW..."],
- tree:lin([[1,1,null,null,"佔住曲三嘅轉角要點，左右即刻分到兩隻眼，黑棋活。"]]),
- explain:"曲三眼形嘅要點係轉角嗰一點。黑棋佔住之後，剩返兩個分開嘅空點，就係兩隻真眼；如果畀白棋先佔呢一點，黑棋就只剩一隻眼。記住：三目眼形，要點喺中間。"},
-{title:"刀把五",level:"一級",cat:"殺棋",stars:2,goal:"黑先殺白",
- rows:["WWWWB..","W..WB..","W..WB..","W.WWB..","WWWB...","BBBB..."],
- tree:lin([[1,2,null,null,"點中刀把五要點！白棋提子之後只會剩返死形，白棋死。"]]),
- explain:"刀把五係經典死形，要點係同時貼住三個空點嗰一點。黑棋一點，白棋無論點提子，最後都只會剩返曲三死形，所以唔使行到尾已經判死。"},
-{title:"接不歸",level:"一級",cat:"對殺",stars:3,goal:"黑先吃白",
- rows:["..B.B..",".BBWBB.","BBW.WB.","BBW.WB.",".BBWBB.","..B.B..","..BBB.."],
- tree:merge(
-   lin([[3,3,3,2,"黑棋打吃！白棋連返嚟提走黑子……"],
-        [3,5,3,0,"先緊外氣。白棋補返另一邊外氣，仍然只剩一氣。"],
-        [3,3,null,null,"接不歸！白棋連咗都係死，成串提走。"]]),
-   lin([[3,3,3,2,"黑棋打吃！白棋連返嚟提走黑子……"],
-        [3,0,3,5,"先緊外氣。白棋補返另一邊外氣，仍然只剩一氣。"],
-        [3,3,null,null,"接不歸！白棋連咗都係死，成串提走。"]]),
-   lin([[3,2,3,3,"黑棋打吃！白棋連返嚟提走黑子……"],
-        [3,0,3,5,"先緊外氣。白棋補返另一邊外氣，仍然只剩一氣。"],
-        [3,2,null,null,"接不歸！白棋連咗都係死，成串提走。"]]),
-   lin([[3,2,3,3,"黑棋打吃！白棋連返嚟提走黑子……"],
-        [3,5,3,0,"先緊外氣。白棋補返另一邊外氣，仍然只剩一氣。"],
-        [3,2,null,null,"接不歸！白棋連咗都係死，成串提走。"]]),
-   lin([[3,5,3,2,"先緊一邊外氣，白棋連接。"],
-        [3,0,6,0,"再緊另一邊外氣，白棋已經無路可走。"],
-        [3,3,null,null,"接不歸成立，成串白棋提走。"]]),
-   lin([[3,0,3,3,"先緊一邊外氣，白棋連接。"],
-        [3,5,6,6,"再緊另一邊外氣，白棋已經無路可走。"],
-        [3,2,null,null,"接不歸成立，成串白棋提走。"]])
- ),
- explain:"白棋左右兩串望落好似連得返，但中間兩點係「虛連」：黑棋打吃，白棋連返嚟提子之後仍然氣緊。黑棋緊埋上下外氣，再落返中間一點，成串白棋一齊提走——呢種就係接不歸。"},
-{title:"先佔要點，後提子",level:"一級",cat:"做活",stars:2,goal:"黑先做活",
- rows:["BBBBBB..","B..W.B..","BBBBBB..","WWWWWW.."],
- tree:lin([[2,1,6,1,"先佔要點！白子氣緊，唔敢喺入面提子，只可以喺出面緊氣。"],
-           [4,1,null,null,"而家提走白子，左右各成一隻眼，黑棋活。"]]),
- explain:"如果黑棋心急先提白子，眼形會變直三，白棋點中間就殺到。正確次序係先佔要點：白子即刻氣緊，唔可以喺入面反提；之後黑棋從容提子，做出兩隻眼。次序，往往就係生死關鍵。"},
-{title:"梅花五",level:"一級",cat:"殺棋",stars:1,goal:"黑先殺白",
- rows:["WWWWWB.","WW.WWB.","W...WB.","WW.WWB.","WWWWWB.","BBBBB.."],
- tree:lin([[2,2,null,null,"點中梅花五中心！白棋提子之後剩返死形，白棋死。"]]),
- explain:"梅花五（十字五）嘅要點係正中心。黑棋一點中心，白棋點提都只會剩返死形。五目眼形入面，梅花五同刀把五都係要一眼認出嘅死形。"},
-{title:"對殺三氣",level:"一級",cat:"對殺",stars:3,goal:"黑先吃白（對殺）",
- rows:["BBBBBBB.","BWW.WWB.","BWBB.WB.","BWB.WWB.","BWWWWWB.","BBBBBBB."],
- tree:merge(
-   lin([[3,1,4,2,"雙方共用三氣，黑棋先緊一氣，白棋反緊。"],
-        [3,3,null,null,"黑棋緊埋最後一氣，成串白棋提走，對殺勝出。"]]),
-   lin([[4,2,3,1,"雙方共用三氣，黑棋先緊一氣，白棋反緊。"],
-        [3,3,null,null,"黑棋緊埋最後一氣，成串白棋提走，對殺勝出。"]]),
-   lin([[3,3,4,2,"雙方共用三氣，黑棋先緊一氣，白棋反緊。"],
-        [3,1,null,null,"黑棋緊埋最後一氣，成串白棋提走，對殺勝出。"]])
- ),
- explain:"呢個係無眼對殺：黑白共用三口氣，邊個先行邊個贏。黑棋逐一緊氣，白棋緊到最後一氣之前，黑棋已經提走成串白棋。對殺第一步永遠係數清楚雙方氣數。"},
-{title:"倒脫靴",level:"一段",cat:"對殺",stars:4,goal:"黑先吃白（手筋）",
- rows:[".WBBBBB..","B.W.BBB..","BBW.B.B..","WW..BBB..","BBBBBBB.."],
- tree:lin([[1,1,0,0,"送四子！黑棋自填一氣，白棋喺角上提走四子。"],
-           [1,1,0,1,"喺提子嘅空位打吃，白棋連接自救。"],
-           [0,2,null,null,"倒脫靴！反提角上三隻白子，黑棋大勝。"]]),
- explain:"角上四隻黑子望落死梗，但黑棋唔救反送：自填一氣畀白棋提走四子。提完之後角上白子氣緊，黑棋喺空位打吃，白棋連接之後仍然只剩一氣，黑棋反提三子。先送後提，就係倒脫靴。"},
-{title:"盤角撲入",level:"一段",cat:"殺棋",stars:3,goal:"黑先殺白",
- rows:["...WB...",".WWWB...","WWWBB...","BBB....."],
- tree:lin([[1,0,2,0,"撲入盤角！白棋打吃黑子。"],
-           [0,0,0,1,"黑棋喺角上連接，白棋提走兩子。"],
-           [1,0,null,null,"白棋提子之後只剩直二眼形，黑棋再點，白棋死。"]]),
- explain:"白棋角上係四目眼形，黑棋撲入中間一點。白棋打吃、提子之後，眼形縮到直二，只得一隻眼；黑棋再點入，白棋無得救。撲入嘅目的，係逼對方自己填細眼形。"},
-{title:"點入要點",level:"一段",cat:"殺棋",stars:3,goal:"黑先殺白",
- rows:["WW..B...","W..WB...","WWWWB...","BBBB...."],
- tree:lin([[2,1,3,0,"點入要點！白棋扳住自救。"],
-           [2,0,1,1,"黑棋再緊一氣，白棋提走兩子。"],
-           [2,1,null,null,"提子之後只剩直二，黑棋點入，白棋死。"]]),
- explain:"白棋眼形望落有四目，但要點只有一個。黑棋點入之後，白棋扳、提子，眼形一步步縮細，最後剩返直二死形。殺棋唔一定要即刻提子，逼對方填眼一樣得。"},
-{title:"連環撲",level:"一段",cat:"對殺",stars:4,goal:"黑先吃白（對殺）",
- rows:["BBBBBBB.","BWWWW.B.","BWBB.WB.","BWWWWWB.","BBBBBBB."],
- tree:lin([[5,1,4,2,"先緊白棋外氣！白棋提走入面兩隻黑子。"],
-           [3,2,2,2,"撲入！白棋再提一子。"],
-           [3,2,null,null,"連環撲成功，成串白棋反提走。"]]),
- explain:"黑棋先緊外氣，逼白棋提走入面兩子；提完之後白棋眼形變細，黑棋再撲一子，白棋提完之後只剩一氣，黑棋反提成串。兩次送子、兩次反提，就係連環撲。"},
-{title:"提子成兩眼",level:"一段",cat:"做活",stars:3,goal:"黑先做活",
- rows:["BBBBBBBW.","B.WW..BW.","BBBBBBBW."],
- tree:merge(
-   lin([[1,1,5,1,"打吃入面白子！白棋喺右邊落子，想縮細眼形。"],
-        [4,1,null,null,"一提三子！左邊直二、右邊一點，兩隻眼，黑棋活。"]]),
-   lin([[4,1,8,1,"打吃入面白子！白棋喺出面緊氣。"],
-        [1,1,null,null,"提走白子，做出兩隻眼，黑棋活。"]])
- ),
- explain:"黑棋先打吃入面兩隻白子。白棋喺右邊落子想破眼，反而一齊被提：提子之後左邊係直二眼形、右邊係一點眼，合共兩隻眼，黑棋活。做活嘅時候，提子往往就係做眼。"},
-{title:"六目死形",level:"一段",cat:"殺棋",stars:2,goal:"黑先殺白",
- rows:["WWWWWB..","W...WB..","W..WWB..","W.WWB...","WWWB....","BBBB...."],
- tree:lin([[1,2,null,null,"點中六目死形要點！白棋提子之後只剩死形，白棋死。"]]),
- explain:"呢個六目眼形（兔子六一類）一樣係死形，要點係同時貼住三個空點嗰一點。眼形越大越要冷靜：唔好亂點，先搵邊一點連住最多空點，嗰點通常就係要點。"}
+{title:"奪眼形要點",level:"一級",cat:"急所",chap:"第一章・中盤攻擊的急所",stars:2,goal:"黑先攻・奪要點破眼形",
+ rows:[".BBBB..","BWWWWB.","BW..WB.","BW.WWB.","BWWWWB.",".BBBB.."],
+ tree:lin([[2,2,null,null,"佔住眼形要點！白棋剩返兩個分開空點，填邊一點都會被反提，眼形已破。"]]),
+ explain:"中盤攻擊唔一定要即刻提子。白棋被圍住之後，眼形要點係同時連住三個空點嗰一點；黑棋先佔，白棋無論填邊個空點都只會自緊一氣、被黑棋反提。先奪要點，白形就無得整形做眼，黑棋之後從容收氣就得。"},
+{title:"阻止對方整形",level:"一級",cat:"急所",chap:"第一章・中盤攻擊的急所",stars:3,goal:"黑先攻・斷連接",
+ rows:["BB..BB.","B.W.WB.","BBB.WB.",".BB.BB.","..B...."],
+ tree:lin([[3,1,2,0,"搶佔連接點！白棋左右兩串被分開，只可以先救左邊。"],
+           [3,2,null,null,"右邊兩子無氣被提。白棋整唔到形，黑棋攻擊得手。"]]),
+ explain:"白棋兩串棋靠中間一點連接整形，嗰點就係急所。黑棋搶先佔住，白棋左右不能兼顧：救左邊，右邊兩子就被提走。如果黑棋心急先打吃右邊，白棋連接之後氣數充足，反而整形成功。攻擊薄形，先斷連接點。"},
+{title:"攻擊薄形・雙打吃",level:"一級",cat:"急所",chap:"第一章・中盤攻擊的急所",stars:2,goal:"黑先攻・雙打吃薄形",
+ rows:["BB..B..","BBW.B..","BBBWB..","BBB.B..","..B...."],
+ tree:lin([[3,1,2,0,"一手同時打吃兩隻白子！白棋只救到上面一隻。"],
+           [3,3,null,null,"下面白子被提。薄形斷點多，黑棋一打吃就得利。"]]),
+ explain:"白棋兩隻子斜住、斷點多，係典型薄形。黑棋落喺兩隻子共同嘅氣上，形成雙打吃，白棋救一隻就失一隻。中盤見到對方薄形，唔好逐隻追，先搵共同斷點。"},
+{title:"鎮頭封路",level:"一段",cat:"急所",chap:"第一章・中盤攻擊的急所",stars:3,goal:"黑先攻・鎮頭封出路",
+ rows:["BBB.BB.","BBW.BB.","BBW.BB.","BBWWBB.",".BBBB.."],
+ tree:lin([[3,0,3,1,"鎮住出路口！白棋試圖衝出走廊。"],
+           [3,2,null,null,"出路已封，成串白棋被提。鎮頭一手，勝過逐氣追趕。"]]),
+ explain:"白棋沿住黑牆邊逃走，真正急所唔係貼身打吃，而係前面出路口。黑棋鎮頭封路，白棋喺走廊入面無眼又無氣，衝邊度都只剩一氣，最後成串被提。攻擊逃棋，先封頭，後收氣。"},
+{title:"飛攻封連接",level:"一段",cat:"手筋",chap:"第二章・中盤攻防的手筋",stars:3,goal:"黑先攻・飛封援軍",
+ rows:["BBBBBB.","BWWW..B","BBBBB.B",".BBB.W.","..B...."],
+ tree:lin([[5,2,4,1,"飛封連接點！白棋連唔返右下援軍，只可以向前衝。"],
+           [5,1,null,null,"白棋四子被提。飛攻封路，比直接打吃更狠。"]]),
+ explain:"黑棋用飛（小飛）封住白棋連回援軍嘅一點。如果黑棋直接打吃，白棋反而可以落喺封鎖點連接援軍逃走。先飛封、後打吃，白棋無路可走，四子被提。中盤攻防，封連接往往比打吃優先。"},
+{title:"點入破形",level:"一級",cat:"手筋",chap:"第二章・中盤攻防的手筋",stars:3,goal:"黑先攻・點入眼形",
+ rows:["...B..WW","...BW..W","...BWWWW","....BBBB","..W..B.."],
+ tree:lin([[5,1,4,0,"點入眼形要點！白棋扳住想保住眼形。"],
+           [5,0,6,1,"再緊一氣，逼白棋提走兩隻黑子。"],
+           [5,1,null,null,"提子之後白棋只剩一個眼位兼一氣，眼形已破，黑棋殺棋成功。"]]),
+ explain:"白棋眼形望落唔細，但要點只有一個。黑棋點入之後，白棋扳、提子，眼形一步步縮細，最後只剩一個空點，兼且只剩一氣。點入嘅威力，係逼對方自己填細眼形；中盤攻擊厚形，要搵眼形要點，唔好亂打吃。"},
+{title:"挖斷",level:"一級",cat:"手筋",chap:"第二章・中盤攻防的手筋",stars:3,goal:"黑先攻・挖斷薄形",
+ rows:[".BBBBB.","BBWW..B","BBW.BB.","BBB..W.","....B.."],
+ tree:lin([[3,2,4,1,"挖入兩隻白子之間！白棋向前逃，想連回右邊。"],
+           [5,1,null,null,"白棋四子被提。挖斷之後，白棋兩邊氣都唔夠。"]]),
+ explain:"挖，係落喺對方兩隻子之間嘅斷點。黑棋一挖，白棋形狀即刻變薄：向前逃就被封尾，唔逃又無眼。最後四子被提。見到對方斜連、虎口等薄形，挖斷通常係第一手筋。"},
+{title:"夾攻",level:"一段",cat:"手筋",chap:"第二章・中盤攻防的手筋",stars:3,goal:"黑先攻・上下夾攻",
+ rows:["BBBBB..","BWW..B.","BB.BB..",".B..BW.","..B...."],
+ tree:lin([[2,2,3,1,"從下方夾住白棋出路！白棋向前衝想連回援軍。"],
+           [4,1,null,null,"白棋三子被提。上下夾攻，白棋無處整形。"]]),
+ explain:"黑棋上方有牆，下方再夾一手，白棋出路同連接點同時被封。白棋向前衝只會自緊一氣，三子被提。夾攻嘅要訣係配合已有厚勢：唔使四面包圍，封住兩個方向已經夠。"},
+{title:"靠壓封援",level:"一段",cat:"技巧",chap:"第三章・中盤攻防的技巧",stars:4,goal:"黑先攻・靠壓兩串棋",
+ rows:[".BBBB.",".BWB..",".BWB..",".BW..B",".BBB.B","..BBW."],
+ tree:lin([[4,4,3,3,"靠壓援子，封住連接點！白棋主串試圖衝出。"],
+           [4,3,null,null,"白棋四子被提。靠壓一手，同時威脅援軍同主串。"]]),
+ explain:"黑棋靠住白棋援子落子，表面係壓援軍，實際封死主串連接點。白棋主串衝出只剩一氣，四子被提；援子亦被壓住幫唔到手。靠壓係中盤常用技巧：一手同時攻擊兩串棋，對方好難兼顧。"},
+{title:"棄子轉換・倒脫靴",level:"一段",cat:"技巧",chap:"第三章・中盤攻防的技巧",stars:4,goal:"黑先攻・棄子反提",
+ rows:["..BBBBBW.","..BBB.W.B","..B.B.WBB","..BBB..WW","..BBBBBBB"],
+ tree:lin([[7,1,8,0,"送四子畀白棋提！黑棋唔救死子，反而利用提子後嘅空位。"],
+           [7,1,8,1,"喺空位打吃，白棋連接自救。"],
+           [8,2,null,null,"倒脫靴！反提三隻白子，黑棋棄子轉換成功。"]]),
+ explain:"角上四隻黑子望落死梗，但黑棋唔救反送：畀白棋提走之後，角上白子氣緊，黑棋喺空位打吃再反提三子。中盤攻防唔好死守每一隻子；棄子如果換到提子、厚勢或者先手，就係轉換得利。"},
+{title:"借勁攻擊・連環撲",level:"一段",cat:"技巧",chap:"第三章・中盤攻防的技巧",stars:4,goal:"黑先攻・借厚勢緊氣",
+ rows:[".BBBBBBB",".B.WWWWB",".BW.BBWB",".BWWWWWB",".BBBBBBB"],
+ tree:lin([[2,1,3,2,"借黑棋外勢緊氣！白棋提走入面兩隻黑子。"],
+           [4,2,5,2,"再撲一子，白棋再提。"],
+           [4,2,null,null,"連環撲成功，成串白棋反提走。借勁攻擊，勢力變實地。"]]),
+ explain:"黑棋外圍厚勢唔係擺設：先緊白棋外氣，逼白棋提子；提完之後白形變細，黑棋再撲一子，白棋提完只剩一氣，成串被反提。借勁攻擊嘅重點，係用厚勢壓縮對方眼形同氣數，再用手筋收尾。"},
+{title:"先手得利",level:"一級",cat:"技巧",chap:"第三章・中盤攻防的技巧",stars:3,goal:"黑先攻・先手整形得利",
+ rows:[".WBBBBBBB",".WB..WW.B",".WBBBBBBB"],
+ tree:lin([[7,1,3,1,"先手打吃入面白子！白棋落子想縮細黑棋眼形。"],
+           [4,1,null,null,"一提三子，黑棋成兩隻眼兼得地。先手得利，攻防一體。"]]),
+ explain:"黑棋先手打吃，白棋唔應唔得；白棋落子破眼，反而一齊被提。提子之後黑棋有兩隻眼，形狀安定，仲取得實地。中盤攻防唔一定殺棋先叫成功：用先手逼對方應招，自己整形得利，一樣係好棋。"}
 ];
 
 /* ---------- 棋盤邏輯 ---------- */
@@ -486,7 +461,7 @@ function updateMeta(){
   $("chipSolved").textContent=n+" / "+PROBLEMS.length;
   $("chipStreak").textContent=streak;
   $("progressFill").style.width=(n/PROBLEMS.length*100)+"%";
-  $("progressText").textContent="已解 "+n+" / "+PROBLEMS.length+" 題（進度只保留喺今次開啟）";
+  $("progressText").textContent="已解 "+n+" / "+PROBLEMS.length+" 個課題（進度只保留喺今次開啟）";
 }
 function renderList(){
   var html="";
@@ -494,12 +469,12 @@ function renderList(){
     if(filter!=="all"&&p.level!==filter&&p.cat!==filter) return;
     html+='<button type="button" class="pbtn'+(i===cur?" on":"")+(solved[i]?" solved":"")+'" data-i="'+i+'">'
       +'<span class="done">✓</span>'
-      +'<span class="no">第 '+(i+1)+' 題・'+p.level+'</span>'
+      +'<span class="no">第 '+(i+1)+' 課・'+p.level+'・'+p.cat+'</span>'
       +'<span class="t">'+p.title+'</span>'
       +'<span class="s">'+p.goal+'　'+("★".repeat(p.stars))+'</span>'
       +'</button>';
   });
-  $("plist").innerHTML=html||'<p class="side-note">呢個分類暫時無題目。</p>';
+  $("plist").innerHTML=html||'<p class="side-note">呢個分類暫時無課題。</p>';
   Array.prototype.forEach.call($("plist").querySelectorAll(".pbtn"),function(btn){
     btn.addEventListener("click",function(){ loadProblem(parseInt(btn.getAttribute("data-i"),10)); });
   });
@@ -511,9 +486,9 @@ function loadProblem(i){
   board=parseRows(p.rows); node=p.tree; moveNo=0; misses=0; hints=0;
   busy=false; finished=false; hintPts=null; wrongPt=null; lastPt=null;
   cursor={x:1,y:1}; startAt=Date.now();
-  $("badges").innerHTML='<span class="badge lv">'+p.level+'</span><span class="badge cat">'+p.cat+'</span><span class="badge">第 '+(cur+1)+' / '+PROBLEMS.length+' 題</span>';
+  $("badges").innerHTML='<span class="badge lv">'+p.level+'</span><span class="badge cat">'+p.chap+'</span><span class="badge">第 '+(cur+1)+' / '+PROBLEMS.length+' 課</span>';
   $("probTitle").textContent=p.title;
-  $("probSub").textContent=p.goal+"。諗清楚先落子。";
+  $("probSub").textContent=p.chap+"｜"+p.goal+"。諗清楚先落子。";
   $("stars").textContent="★".repeat(p.stars)+"☆".repeat(5-p.stars);
   $("explain").className="explain";
   setMsg("<b>黑先。</b>"+p.goal+"——點棋盤交叉點落子。");
@@ -531,7 +506,7 @@ function finishProblem(viewed){
   }else if(viewed){
     setMsg("<b>答案路線行完。</b>睇完解說之後撳「重做」，自己行一次記得更牢。","good");
   }else{
-    setMsg("<b>正確！</b>呢題你之前已經解過，再溫一次都好。","good");
+    setMsg("<b>正確！</b>呢個課題你之前已經解過，再溫一次都好。","good");
   }
   $("explainText").textContent=p.explain;
   $("explain").className="explain show";
@@ -555,7 +530,7 @@ function tryMove(x,y){
     var saved=board;
     board=test.board; wrongPt=[x,y]; lastPt=[x,y]; renderBoard();
     $("boardFrame").classList.add("shake");
-    setMsg("<b>唔係要點。</b>呢手唔啱，退回畀你再諗——先數氣，再搵眼形要點。","bad");
+    setMsg("<b>唔係要點。</b>呢手唔啱，退回畀你再諗——先睇薄形、連接點同出路口。","bad");
     setTimeout(function(){
       board=saved; wrongPt=null; lastPt=null; busy=false;
       $("boardFrame").classList.remove("shake");
@@ -632,7 +607,7 @@ $("btnRandom").addEventListener("click",function(){
   if(busy) return;
   var pool=[];
   PROBLEMS.forEach(function(p,i){ if(!solved[i]&&i!==cur) pool.push(i); });
-  if(!pool.length){ setMsg("<b>全部題目都解完喇！</b>可以重做任何一題，或者挑戰自己唔用提示再行一次。","good"); return; }
+  if(!pool.length){ setMsg("<b>全部課題都解完喇！</b>可以重做任何一題，或者挑戰自己唔用提示再行一次。","good"); return; }
   loadProblem(pool[Math.floor(Math.random()*pool.length)]);
 });
 $("btnSound").addEventListener("click",function(){
