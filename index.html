@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>圍棋死活題 App｜一級至一段</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  :root{
+    --navy:#10294f; --navy2:#0b1e3a; --navy3:#1b3a68;
+    --yellow:#ffd400; --yellow-soft:#fff3c4;
+    --sky:#8fd3f4; --sky-soft:#dff3fd; --lav:#d9dcff; --lav-soft:#eef0ff;
+    --bg:#f4f8fc; --card:#ffffff; --ink:#16283f; --muted:#5b6f86;
+    --line:#dbe6f2; --good:#12805c; --bad:#d64545;
+    --board:#eec27f; --board-line:#7a5a2e;
+    --shadow:0 10px 30px rgba(16,41,79,.12);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#081426; --card:#10294f; --ink:#eef5ff; --muted:#a9bed6;
+      --line:#24426e; --sky-soft:#16355e; --lav-soft:#1c2c56; --yellow-soft:#3a3410;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink)}
+  a{color:var(--navy3)}
+  @media (prefers-color-scheme: dark){ a{color:var(--sky)} }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px 40px}
+
+  /* Hero */
+  .hero{background:linear-gradient(120deg,var(--navy2) 0%,var(--navy) 55%,var(--navy3) 100%);color:#fff;border-radius:0 0 28px 28px;padding:26px 22px 22px;margin:0 -16px 18px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,212,0,.5),rgba(255,212,0,0) 65%)}
+  .hero .stones{position:absolute;right:18px;bottom:14px;display:flex;gap:8px;z-index:1}
+  .hero .stones i{width:34px;height:34px;border-radius:50%;display:block;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+  .hero .stones .b{background:radial-gradient(circle at 32% 28%,#5a5a5a,#0a0a0a 70%)}
+  .hero .stones .w{background:radial-gradient(circle at 32% 28%,#fff,#cfd8e3 75%)}
+  .hero h1{margin:0 0 6px;font-size:clamp(26px,5vw,40px);font-weight:900;letter-spacing:.02em;position:relative;z-index:1}
+  .hero h1 .y{color:var(--yellow)}
+  .hero p{margin:0;color:#cfe2f7;font-size:15px;position:relative;z-index:1;max-width:560px;line-height:1.6}
+  .hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
+  .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+  .chip strong{color:var(--yellow)}
+
+  /* Layout */
+  .layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px;align-items:start}
+  @media (max-width:880px){ .layout{grid-template-columns:1fr} }
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px}
+  .prob-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .prob-title{font-size:21px;font-weight:900;margin:2px 0 2px}
+  .prob-sub{color:var(--muted);font-size:13.5px;margin:0}
+  .badges{display:flex;gap:6px;flex-wrap:wrap}
+  .badge{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--sky-soft);color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .badge{color:var(--sky)} }
+  .badge.lv{background:var(--yellow);color:#3a2f00}
+  .badge.cat{background:var(--lav-soft);color:var(--navy3)}
+  @media (prefers-color-scheme: dark){ .badge.cat{color:var(--lav)} }
+  .stars{color:#f2b705;letter-spacing:2px;font-size:14px}
+
+  .board-box{margin:14px auto 6px;max-width:560px}
+  .board-frame{background:linear-gradient(145deg,#f4cf8e,#e6b96e);border-radius:14px;padding:10px;box-shadow:inset 0 0 0 2px rgba(122,90,46,.35),0 8px 22px rgba(122,90,46,.25)}
+  svg.board{display:block;width:100%;height:auto;touch-action:manipulation;outline:none}
+  svg.board:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:8px}
+  .hit{cursor:pointer}
+  @keyframes pulse{0%{opacity:.95;r:16}50%{opacity:.35}100%{opacity:.95}}
+  .hint-ring{fill:none;stroke:#0e9bd8;stroke-width:4;animation:pulse 1s ease-in-out infinite;pointer-events:none}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .shake{animation:shake .3s ease-in-out 2}
+  @media (prefers-reduced-motion: reduce){ .hint-ring{animation:none} .shake{animation:none} html{scroll-behavior:auto} }
+
+  .msg{min-height:48px;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.55;background:var(--sky-soft);margin:10px 0}
+  .msg.good{background:#dcf5ea;color:#0b5c40}
+  .msg.bad{background:#fde4e4;color:#8c2323}
+  @media (prefers-color-scheme: dark){ .msg.good{background:#0e3d2c;color:#9fe8c8} .msg.bad{background:#4a1d1d;color:#ffb4b4} }
+  .msg b{font-weight:900}
+
+  .controls{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;min-height:42px}
+  .btn:hover{border-color:var(--sky)}
+  .btn.primary{background:var(--yellow);border-color:var(--yellow);color:#3a2f00}
+  .btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn:disabled{opacity:.45;cursor:default}
+  .btn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+  .meta-row{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:10px}
+  .meta-row b{color:var(--ink)}
+
+  .explain{display:none;margin-top:12px;border-radius:14px;background:var(--yellow-soft);padding:13px 15px;line-height:1.7;font-size:15px}
+  .explain.show{display:block}
+  .explain h3{margin:0 0 4px;font-size:15px}
+  .explain p{margin:0}
+
+  /* Side panel */
+  .panel h2{font-size:17px;margin:0 0 10px;font-weight:900}
+  .progress-track{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--yellow));border-radius:999px;transition:width .5s ease}
+  .progress-text{font-size:13px;color:var(--muted);margin:7px 0 14px}
+  .filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+  .fbtn{appearance:none;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer;min-height:38px}
+  .fbtn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .plist{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  @media (max-width:420px){ .plist{grid-template-columns:1fr} }
+  .pbtn{text-align:left;appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;font:inherit;cursor:pointer;min-height:64px;position:relative}
+  .pbtn:hover{border-color:var(--sky)}
+  .pbtn.on{border-color:var(--yellow);background:var(--yellow-soft);box-shadow:0 0 0 2px var(--yellow) inset}
+  .pbtn .no{font-size:11.5px;font-weight:900;color:var(--muted);letter-spacing:.06em}
+  .pbtn .t{font-weight:900;font-size:15px;display:block;margin:1px 0}
+  .pbtn .s{font-size:12px;color:var(--muted)}
+  .pbtn .done{position:absolute;top:8px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--good);color:#fff;font-size:13px;font-weight:900;display:none;align-items:center;justify-content:center}
+  .pbtn.solved .done{display:flex}
+  .side-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:12px}
+
+  details.how{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 16px}
+  details.how summary{font-weight:900;cursor:pointer;padding:12px 0;font-size:15px}
+  details.how ul{margin:0 0 14px;padding-left:20px;line-height:1.8;font-size:14.5px;color:var(--ink)}
+
+  .tips{margin-top:26px}
+  .tips h2{font-size:20px;font-weight:900;margin:0 0 4px}
+  .tips .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .tip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:880px){ .tip-grid{grid-template-columns:1fr 1fr} }
+  @media (max-width:460px){ .tip-grid{grid-template-columns:1fr} }
+  .tip{border-radius:18px;padding:16px;line-height:1.65;font-size:14.5px}
+  .tip h3{margin:0 0 6px;font-size:16px}
+  .tip p{margin:0}
+  .tip.a{background:var(--lav-soft)} .tip.b{background:var(--sky-soft)}
+  .tip.c{background:var(--yellow-soft)} .tip.d{background:#e2f5ec}
+  @media (prefers-color-scheme: dark){ .tip.d{background:#0e3d2c} }
+  footer{margin-top:30px;color:var(--muted);font-size:13.5px;line-height:1.9;border-top:1px solid var(--line);padding-top:16px}
+  footer a{font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>圍棋死活題 <span class="y">一級至一段</span></h1>
+    <p>黑先做活、殺棋、對殺——12 道精選題目，點交叉點落子，白棋會自動應招。諗清楚先落，錯步會退回畀你再試。</p>
+    <div class="chips">
+      <span class="chip">題目 <strong>12 題</strong></span>
+      <span class="chip">程度 <strong>1 級 – 1 段</strong></span>
+      <span class="chip">已解 <strong id="chipSolved">0 / 12</strong></span>
+      <span class="chip">連對 <strong id="chipStreak">0</strong></span>
+    </div>
+    <div class="stones" aria-hidden="true"><i class="b"></i><i class="w"></i><i class="b"></i></div>
+  </header>
+
+  <div class="layout">
+    <section class="card" aria-label="做題區">
+      <div class="prob-head">
+        <div>
+          <div class="badges" id="badges"></div>
+          <h2 class="prob-title" id="probTitle"></h2>
+          <p class="prob-sub" id="probSub"></p>
+        </div>
+        <div class="stars" id="stars" aria-label="難度"></div>
+      </div>
+
+      <div class="board-box"><div class="board-frame" id="boardFrame"></div></div>
+
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+
+      <div class="controls">
+        <button class="btn" id="btnPrev" type="button">← 上一題</button>
+        <button class="btn primary" id="btnNext" type="button">下一題 →</button>
+        <button class="btn" id="btnReset" type="button">重做</button>
+        <button class="btn" id="btnHint" type="button">提示</button>
+        <button class="btn navy" id="btnAnswer" type="button">睇答案</button>
+        <button class="btn" id="btnRandom" type="button">隨機未解題</button>
+        <button class="btn" id="btnSound" type="button" aria-pressed="true">落子聲：開</button>
+      </div>
+      <div class="meta-row">
+        <span>步數 <b id="metaMove">黑先</b></span>
+        <span>用時 <b id="metaTime">0:00</b></span>
+        <span>錯步 <b id="metaMiss">0</b></span>
+        <span>提示 <b id="metaHint">0</b></span>
+      </div>
+
+      <div class="explain" id="explain">
+        <h3>解說</h3>
+        <p id="explainText"></p>
+      </div>
+    </section>
+
+    <aside class="card panel" aria-label="題目列表">
+      <h2>題目列表</h2>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <p class="progress-text" id="progressText">已解 0 / 12 題（進度只保留喺今次開啟）</p>
+      <div class="filters" id="filters" role="group" aria-label="篩選題目">
+        <button class="fbtn on" type="button" data-f="all">全部</button>
+        <button class="fbtn" type="button" data-f="一級">一級</button>
+        <button class="fbtn" type="button" data-f="一段">一段</button>
+        <button class="fbtn" type="button" data-f="做活">做活</button>
+        <button class="fbtn" type="button" data-f="殺棋">殺棋</button>
+        <button class="fbtn" type="button" data-f="對殺">對殺・吃子</button>
+      </div>
+      <div class="plist" id="plist"></div>
+      <p class="side-note">做題貼士：先數氣，再搵眼形要點。見到三目、四目、五目嘅眼形，諗下邊一點係「要點」；見到對方氣緊，諗下撲入、接不歸同倒脫靴。</p>
+    </aside>
+  </div>
+
+  <details class="how">
+    <summary>點玩？</summary>
+    <ul>
+      <li>全部題目都係<strong>黑先</strong>：點（撳）棋盤交叉點落黑子。</li>
+      <li>落啱，白棋會自動應招，你再落下一手，直至完成正解路線。</li>
+      <li>落錯唔會扣分，棋子會退回，畀你再諗；用「提示」會閃示要點位置。</li>
+      <li>「睇答案」會自動行一次正解路線，之後顯示解說。</li>
+      <li>鍵盤：點選棋盤後用方向鍵移動光圈，Enter 落子。</li>
+    </ul>
+  </details>
+
+  <section class="tips">
+    <h2>要點速記</h2>
+    <p class="sub">一級至一段最常出現嘅四種棋形思維。</p>
+    <div class="tip-grid">
+      <div class="tip a"><h3>三目眼形</h3><p>直三、曲三嘅要點喺中間／轉角位：自己佔住就分到兩眼，對方佔住就得返一隻眼。</p></div>
+      <div class="tip b"><h3>五目死形</h3><p>刀把五、梅花五都係死形。搵到要點一落，對方提子之後只會剩返死形，唔使行到尾。</p></div>
+      <div class="tip c"><h3>接不歸</h3><p>唔好急住斷對方：打吃之後對方連返嚟仍然係打吃狀態，成串一齊提走。</p></div>
+      <div class="tip d"><h3>倒脫靴</h3><p>先送幾子畀對方提，提完之後對方氣緊，再喺空位打吃反提——捨子取勢。</p></div>
+    </div>
+  </section>
+
+  <footer>
+    色調參考 <a href="https://skyforexcellence.com" target="_blank" rel="noopener">卓星教育 Sky for Excellence</a>。<br>
+    公開版網址：<a href="https://skyforexcellence.github.io/Go_middle_games" target="_blank" rel="noopener">skyforexcellence.github.io/Go_middle_games</a>
+  </footer>
+</div>
+<script>
+"use strict";
+/* ---------- 正解樹工具 ----------
+   lin([[黑x,黑y, 白x,白y, 說明], ...]) 建立一條正解路線；
+   最後一手白棋用 null 代表完成。分支題用 Object.assign 合併多條路線。 */
+function lin(steps){
+  if(!steps.length) return null;
+  var s=steps[0], rest=steps.slice(1);
+  var node={};
+  node[s[0]+","+s[1]]={
+    w:(s[2]===null||s[2]===undefined)?null:[s[2],s[3]],
+    note:s[4]||"",
+    next:rest.length?lin(rest):null
+  };
+  return node;
+}
+function merge(){ var o={}; for(var i=0;i<arguments.length;i++){ var t=arguments[i]; for(var k in t) o[k]=t[k]; } return o; }
+
+var PROBLEMS=[
+{title:"曲三要點",level:"一級",cat:"做活",stars:1,goal:"黑先做活",
+ rows:["BBBBW..","B..BW..","B.BBW..","BBBWW..","WWWW..."],
+ tree:lin([[1,1,null,null,"佔住曲三嘅轉角要點，左右即刻分到兩隻眼，黑棋活。"]]),
+ explain:"曲三眼形嘅要點係轉角嗰一點。黑棋佔住之後，剩返兩個分開嘅空點，就係兩隻真眼；如果畀白棋先佔呢一點，黑棋就只剩一隻眼。記住：三目眼形，要點喺中間。"},
+{title:"刀把五",level:"一級",cat:"殺棋",stars:2,goal:"黑先殺白",
+ rows:["WWWWB..","W..WB..","W..WB..","W.WWB..","WWWB...","BBBB..."],
+ tree:lin([[1,2,null,null,"點中刀把五要點！白棋提子之後只會剩返死形，白棋死。"]]),
+ explain:"刀把五係經典死形，要點係同時貼住三個空點嗰一點。黑棋一點，白棋無論點提子，最後都只會剩返曲三死形，所以唔使行到尾已經判死。"},
+{title:"接不歸",level:"一級",cat:"對殺",stars:3,goal:"黑先吃白",
+ rows:["..B.B..",".BBWBB.","BBW.WB.","BBW.WB.",".BBWBB.","..B.B..","..BBB.."],
+ tree:merge(
+   lin([[3,3,3,2,"黑棋打吃！白棋連返嚟提走黑子……"],
+        [3,5,3,0,"先緊外氣。白棋補返另一邊外氣，仍然只剩一氣。"],
+        [3,3,null,null,"接不歸！白棋連咗都係死，成串提走。"]]),
+   lin([[3,3,3,2,"黑棋打吃！白棋連返嚟提走黑子……"],
+        [3,0,3,5,"先緊外氣。白棋補返另一邊外氣，仍然只剩一氣。"],
+        [3,3,null,null,"接不歸！白棋連咗都係死，成串提走。"]]),
+   lin([[3,2,3,3,"黑棋打吃！白棋連返嚟提走黑子……"],
+        [3,0,3,5,"先緊外氣。白棋補返另一邊外氣，仍然只剩一氣。"],
+        [3,2,null,null,"接不歸！白棋連咗都係死，成串提走。"]]),
+   lin([[3,2,3,3,"黑棋打吃！白棋連返嚟提走黑子……"],
+        [3,5,3,0,"先緊外氣。白棋補返另一邊外氣，仍然只剩一氣。"],
+        [3,2,null,null,"接不歸！白棋連咗都係死，成串提走。"]]),
+   lin([[3,5,3,2,"先緊一邊外氣，白棋連接。"],
+        [3,0,6,0,"再緊另一邊外氣，白棋已經無路可走。"],
+        [3,3,null,null,"接不歸成立，成串白棋提走。"]]),
+   lin([[3,0,3,3,"先緊一邊外氣，白棋連接。"],
+        [3,5,6,6,"再緊另一邊外氣，白棋已經無路可走。"],
+        [3,2,null,null,"接不歸成立，成串白棋提走。"]])
+ ),
+ explain:"白棋左右兩串望落好似連得返，但中間兩點係「虛連」：黑棋打吃，白棋連返嚟提子之後仍然氣緊。黑棋緊埋上下外氣，再落返中間一點，成串白棋一齊提走——呢種就係接不歸。"},
+{title:"先佔要點，後提子",level:"一級",cat:"做活",stars:2,goal:"黑先做活",
+ rows:["BBBBBB..","B..W.B..","BBBBBB..","WWWWWW.."],
+ tree:lin([[2,1,6,1,"先佔要點！白子氣緊，唔敢喺入面提子，只可以喺出面緊氣。"],
+           [4,1,null,null,"而家提走白子，左右各成一隻眼，黑棋活。"]]),
+ explain:"如果黑棋心急先提白子，眼形會變直三，白棋點中間就殺到。正確次序係先佔要點：白子即刻氣緊，唔可以喺入面反提；之後黑棋從容提子，做出兩隻眼。次序，往往就係生死關鍵。"},
+{title:"梅花五",level:"一級",cat:"殺棋",stars:1,goal:"黑先殺白",
+ rows:["WWWWWB.","WW.WWB.","W...WB.","WW.WWB.","WWWWWB.","BBBBB.."],
+ tree:lin([[2,2,null,null,"點中梅花五中心！白棋提子之後剩返死形，白棋死。"]]),
+ explain:"梅花五（十字五）嘅要點係正中心。黑棋一點中心，白棋點提都只會剩返死形。五目眼形入面，梅花五同刀把五都係要一眼認出嘅死形。"},
+{title:"對殺三氣",level:"一級",cat:"對殺",stars:3,goal:"黑先吃白（對殺）",
+ rows:["BBBBBBB.","BWW.WWB.","BWBB.WB.","BWB.WWB.","BWWWWWB.","BBBBBBB."],
+ tree:merge(
+   lin([[3,1,4,2,"雙方共用三氣，黑棋先緊一氣，白棋反緊。"],
+        [3,3,null,null,"黑棋緊埋最後一氣，成串白棋提走，對殺勝出。"]]),
+   lin([[4,2,3,1,"雙方共用三氣，黑棋先緊一氣，白棋反緊。"],
+        [3,3,null,null,"黑棋緊埋最後一氣，成串白棋提走，對殺勝出。"]]),
+   lin([[3,3,4,2,"雙方共用三氣，黑棋先緊一氣，白棋反緊。"],
+        [3,1,null,null,"黑棋緊埋最後一氣，成串白棋提走，對殺勝出。"]])
+ ),
+ explain:"呢個係無眼對殺：黑白共用三口氣，邊個先行邊個贏。黑棋逐一緊氣，白棋緊到最後一氣之前，黑棋已經提走成串白棋。對殺第一步永遠係數清楚雙方氣數。"},
+{title:"倒脫靴",level:"一段",cat:"對殺",stars:4,goal:"黑先吃白（手筋）",
+ rows:[".WBBBBB..","B.W.BBB..","BBW.B.B..","WW..BBB..","BBBBBBB.."],
+ tree:lin([[1,1,0,0,"送四子！黑棋自填一氣，白棋喺角上提走四子。"],
+           [1,1,0,1,"喺提子嘅空位打吃，白棋連接自救。"],
+           [0,2,null,null,"倒脫靴！反提角上三隻白子，黑棋大勝。"]]),
+ explain:"角上四隻黑子望落死梗，但黑棋唔救反送：自填一氣畀白棋提走四子。提完之後角上白子氣緊，黑棋喺空位打吃，白棋連接之後仍然只剩一氣，黑棋反提三子。先送後提，就係倒脫靴。"},
+{title:"盤角撲入",level:"一段",cat:"殺棋",stars:3,goal:"黑先殺白",
+ rows:["...WB...",".WWWB...","WWWBB...","BBB....."],
+ tree:lin([[1,0,2,0,"撲入盤角！白棋打吃黑子。"],
+           [0,0,0,1,"黑棋喺角上連接，白棋提走兩子。"],
+           [1,0,null,null,"白棋提子之後只剩直二眼形，黑棋再點，白棋死。"]]),
+ explain:"白棋角上係四目眼形，黑棋撲入中間一點。白棋打吃、提子之後，眼形縮到直二，只得一隻眼；黑棋再點入，白棋無得救。撲入嘅目的，係逼對方自己填細眼形。"},
+{title:"點入要點",level:"一段",cat:"殺棋",stars:3,goal:"黑先殺白",
+ rows:["WW..B...","W..WB...","WWWWB...","BBBB...."],
+ tree:lin([[2,1,3,0,"點入要點！白棋扳住自救。"],
+           [2,0,1,1,"黑棋再緊一氣，白棋提走兩子。"],
+           [2,1,null,null,"提子之後只剩直二，黑棋點入，白棋死。"]]),
+ explain:"白棋眼形望落有四目，但要點只有一個。黑棋點入之後，白棋扳、提子，眼形一步步縮細，最後剩返直二死形。殺棋唔一定要即刻提子，逼對方填眼一樣得。"},
+{title:"連環撲",level:"一段",cat:"對殺",stars:4,goal:"黑先吃白（對殺）",
+ rows:["BBBBBBB.","BWWWW.B.","BWBB.WB.","BWWWWWB.","BBBBBBB."],
+ tree:lin([[5,1,4,2,"先緊白棋外氣！白棋提走入面兩隻黑子。"],
+           [3,2,2,2,"撲入！白棋再提一子。"],
+           [3,2,null,null,"連環撲成功，成串白棋反提走。"]]),
+ explain:"黑棋先緊外氣，逼白棋提走入面兩子；提完之後白棋眼形變細，黑棋再撲一子，白棋提完之後只剩一氣，黑棋反提成串。兩次送子、兩次反提，就係連環撲。"},
+{title:"提子成兩眼",level:"一段",cat:"做活",stars:3,goal:"黑先做活",
+ rows:["BBBBBBBW.","B.WW..BW.","BBBBBBBW."],
+ tree:merge(
+   lin([[1,1,5,1,"打吃入面白子！白棋喺右邊落子，想縮細眼形。"],
+        [4,1,null,null,"一提三子！左邊直二、右邊一點，兩隻眼，黑棋活。"]]),
+   lin([[4,1,8,1,"打吃入面白子！白棋喺出面緊氣。"],
+        [1,1,null,null,"提走白子，做出兩隻眼，黑棋活。"]])
+ ),
+ explain:"黑棋先打吃入面兩隻白子。白棋喺右邊落子想破眼，反而一齊被提：提子之後左邊係直二眼形、右邊係一點眼，合共兩隻眼，黑棋活。做活嘅時候，提子往往就係做眼。"},
+{title:"六目死形",level:"一段",cat:"殺棋",stars:2,goal:"黑先殺白",
+ rows:["WWWWWB..","W...WB..","W..WWB..","W.WWB...","WWWB....","BBBB...."],
+ tree:lin([[1,2,null,null,"點中六目死形要點！白棋提子之後只剩死形，白棋死。"]]),
+ explain:"呢個六目眼形（兔子六一類）一樣係死形，要點係同時貼住三個空點嗰一點。眼形越大越要冷靜：唔好亂點，先搵邊一點連住最多空點，嗰點通常就係要點。"}
+];
+
+/* ---------- 棋盤邏輯 ---------- */
+function parseRows(rows){ return rows.map(function(r){return r.split("");}); }
+function groupAndLibs(b,x,y){
+  var c=b[y][x], seen={}, stack=[[x,y]], stones=[], libs={};
+  while(stack.length){
+    var p=stack.pop(), key=p[0]+","+p[1];
+    if(seen[key]) continue; seen[key]=1; stones.push(p);
+    var dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+    for(var i=0;i<dirs.length;i++){
+      var nx=p[0]+dirs[i][0], ny=p[1]+dirs[i][1];
+      if(ny<0||ny>=b.length||nx<0||nx>=b[0].length) continue;
+      if(b[ny][nx]===".") libs[nx+","+ny]=1;
+      else if(b[ny][nx]===c&&!seen[nx+","+ny]) stack.push([nx,ny]);
+    }
+  }
+  return {stones:stones,libs:Object.keys(libs)};
+}
+/* 落子，成功回傳 {board,captured}，唔合法回傳 null */
+function playMove(board,color,x,y){
+  if(y<0||y>=board.length||x<0||x>=board[0].length) return null;
+  if(board[y][x]!==".") return null;
+  var b=board.map(function(r){return r.slice();});
+  b[y][x]=color;
+  var opp=(color==="B")?"W":"B", captured=[];
+  var dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+  for(var i=0;i<dirs.length;i++){
+    var nx=x+dirs[i][0], ny=y+dirs[i][1];
+    if(ny<0||ny>=b.length||nx<0||nx>=b[0].length) continue;
+    if(b[ny][nx]===opp){
+      var g=groupAndLibs(b,nx,ny);
+      if(g.libs.length===0){
+        g.stones.forEach(function(s){ b[s[1]][s[0]]="."; captured.push(s); });
+      }
+    }
+  }
+  if(groupAndLibs(b,x,y).libs.length===0) return null; /* 禁著點 */
+  return {board:b,captured:captured};
+}
+
+/* ---------- 狀態 ---------- */
+var cur=0, board=null, node=null, moveNo=0, misses=0, hints=0;
+var solved={}, streak=0, busy=false, finished=false, filter="all";
+var startAt=Date.now(), timerId=null, soundOn=true, audioCtx=null;
+var cursor={x:1,y:1}, hintPts=null, wrongPt=null, lastPt=null;
+
+function $(id){ return document.getElementById(id); }
+function fmtTime(ms){ var s=Math.floor(ms/1000); return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2); }
+function clickSound(){
+  if(!soundOn) return;
+  try{
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    var t=audioCtx.currentTime, o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type="sine"; o.frequency.setValueAtTime(620,t); o.frequency.exponentialRampToValueAtTime(240,t+0.07);
+    g.gain.setValueAtTime(0.12,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.09);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+0.1);
+  }catch(e){}
+}
+
+/* ---------- 繪製棋盤 ---------- */
+function renderBoard(){
+  var p=PROBLEMS[cur], rows=board.length, cols=board[0].length;
+  var cell=56, pad=34, W=pad*2+cell*(cols-1), H=pad*2+cell*(rows-1);
+  var s='<svg class="board" id="boardSvg" viewBox="0 0 '+W+' '+H+'" tabindex="0" role="application" aria-label="棋盤，用方向鍵移動，Enter 落子">';
+  s+='<defs>'
+    +'<radialGradient id="gB" cx="35%" cy="30%"><stop offset="0%" stop-color="#6a6a6a"/><stop offset="70%" stop-color="#111"/></radialGradient>'
+    +'<radialGradient id="gW" cx="35%" cy="30%"><stop offset="0%" stop-color="#ffffff"/><stop offset="75%" stop-color="#d5dde8"/></radialGradient>'
+    +'</defs>';
+  /* 格線 */
+  for(var x=0;x<cols;x++){
+    var px=pad+x*cell;
+    s+='<line x1="'+px+'" y1="'+pad+'" x2="'+px+'" y2="'+(pad+cell*(rows-1))+'" stroke="#7a5a2e" stroke-width="'+(x===0?3:1.6)+'"/>';
+  }
+  for(var y=0;y<rows;y++){
+    var py=pad+y*cell;
+    s+='<line x1="'+pad+'" y1="'+py+'" x2="'+(pad+cell*(cols-1))+'" y2="'+py+'" stroke="#7a5a2e" stroke-width="'+(y===0?3:1.6)+'"/>';
+  }
+  /* 星位（只喺夠大嘅棋盤顯示） */
+  if(cols>=7&&rows>=5){
+    [[3,2],[cols-3,2],[3,rows-3],[cols-3,rows-3]].forEach(function(pt){
+      if(board[pt[1]]&&board[pt[1]][pt[0]]==="."){
+        s+='<circle cx="'+(pad+pt[0]*cell)+'" cy="'+(pad+pt[1]*cell)+'" r="4.5" fill="#7a5a2e"/>';
+      }
+    });
+  }
+  /* 棋子 */
+  for(var yy=0;yy<rows;yy++) for(var xx=0;xx<cols;xx++){
+    var v=board[yy][xx]; if(v===".") continue;
+    var cx=pad+xx*cell, cy=pad+yy*cell;
+    s+='<circle cx="'+cx+'" cy="'+(cy+2)+'" r="25" fill="rgba(60,40,10,.28)"/>';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="25" fill="url(#'+(v==="B"?"gB":"gW")+')" stroke="'+(v==="B"?"#000":"#9fb0c4")+'" stroke-width="1"/>';
+    if(lastPt&&lastPt[0]===xx&&lastPt[1]===yy){
+      s+='<circle cx="'+cx+'" cy="'+cy+'" r="11" fill="none" stroke="#ffd400" stroke-width="4"/>';
+    }
+    if(wrongPt&&wrongPt[0]===xx&&wrongPt[1]===yy){
+      s+='<path d="M '+(cx-10)+' '+(cy-10)+' L '+(cx+10)+' '+(cy+10)+' M '+(cx+10)+' '+(cy-10)+' L '+(cx-10)+' '+(cy+10)+'" stroke="#e23b3b" stroke-width="5" stroke-linecap="round"/>';
+    }
+  }
+  /* 提示圈 */
+  if(hintPts){
+    hintPts.forEach(function(pt){
+      s+='<circle class="hint-ring" cx="'+(pad+pt[0]*cell)+'" cy="'+(pad+pt[1]*cell)+'" r="17"/>';
+    });
+  }
+  /* 鍵盤光圈 */
+  if(document.activeElement&&document.activeElement.id==="boardSvg"){
+    s+='<rect x="'+(pad+cursor.x*cell-27)+'" y="'+(pad+cursor.y*cell-27)+'" width="54" height="54" rx="10" fill="none" stroke="#0e9bd8" stroke-width="3" stroke-dasharray="7 5" pointer-events="none"/>';
+  }
+  /* 點擊區 */
+  for(var hy=0;hy<rows;hy++) for(var hx=0;hx<cols;hx++){
+    s+='<circle class="hit" data-x="'+hx+'" data-y="'+hy+'" cx="'+(pad+hx*cell)+'" cy="'+(pad+hy*cell)+'" r="27" fill="transparent"/>';
+  }
+  s+='</svg>';
+  $("boardFrame").innerHTML=s;
+  var svg=$("boardSvg");
+  svg.addEventListener("click",function(e){
+    var t=e.target;
+    if(t&&t.classList&&t.classList.contains("hit")){
+      tryMove(parseInt(t.getAttribute("data-x"),10),parseInt(t.getAttribute("data-y"),10));
+    }
+  });
+  svg.addEventListener("keydown",function(e){
+    var p2=PROBLEMS[cur], r2=board.length, c2=board[0].length, handled=true;
+    if(e.key==="ArrowLeft") cursor.x=Math.max(0,cursor.x-1);
+    else if(e.key==="ArrowRight") cursor.x=Math.min(c2-1,cursor.x+1);
+    else if(e.key==="ArrowUp") cursor.y=Math.max(0,cursor.y-1);
+    else if(e.key==="ArrowDown") cursor.y=Math.min(r2-1,cursor.y+1);
+    else if(e.key==="Enter"||e.key===" "){ tryMove(cursor.x,cursor.y); }
+    else handled=false;
+    if(handled){ e.preventDefault(); renderBoard(); var n=$("boardSvg"); if(n) n.focus(); }
+  });
+  svg.addEventListener("focus",renderBoard);
+  svg.addEventListener("blur",function(){ setTimeout(renderBoard,0); });
+}
+
+function setMsg(html,cls){
+  var m=$("msg"); m.innerHTML=html; m.className="msg"+(cls?" "+cls:"");
+}
+function updateMeta(){
+  $("metaMove").textContent=finished?"完成":("第 "+(moveNo+1)+" 手・黑棋");
+  $("metaMiss").textContent=misses;
+  $("metaHint").textContent=hints;
+  var n=Object.keys(solved).length;
+  $("chipSolved").textContent=n+" / "+PROBLEMS.length;
+  $("chipStreak").textContent=streak;
+  $("progressFill").style.width=(n/PROBLEMS.length*100)+"%";
+  $("progressText").textContent="已解 "+n+" / "+PROBLEMS.length+" 題（進度只保留喺今次開啟）";
+}
+function renderList(){
+  var html="";
+  PROBLEMS.forEach(function(p,i){
+    if(filter!=="all"&&p.level!==filter&&p.cat!==filter) return;
+    html+='<button type="button" class="pbtn'+(i===cur?" on":"")+(solved[i]?" solved":"")+'" data-i="'+i+'">'
+      +'<span class="done">✓</span>'
+      +'<span class="no">第 '+(i+1)+' 題・'+p.level+'</span>'
+      +'<span class="t">'+p.title+'</span>'
+      +'<span class="s">'+p.goal+'　'+("★".repeat(p.stars))+'</span>'
+      +'</button>';
+  });
+  $("plist").innerHTML=html||'<p class="side-note">呢個分類暫時無題目。</p>';
+  Array.prototype.forEach.call($("plist").querySelectorAll(".pbtn"),function(btn){
+    btn.addEventListener("click",function(){ loadProblem(parseInt(btn.getAttribute("data-i"),10)); });
+  });
+}
+
+function loadProblem(i){
+  cur=(i+PROBLEMS.length)%PROBLEMS.length;
+  var p=PROBLEMS[cur];
+  board=parseRows(p.rows); node=p.tree; moveNo=0; misses=0; hints=0;
+  busy=false; finished=false; hintPts=null; wrongPt=null; lastPt=null;
+  cursor={x:1,y:1}; startAt=Date.now();
+  $("badges").innerHTML='<span class="badge lv">'+p.level+'</span><span class="badge cat">'+p.cat+'</span><span class="badge">第 '+(cur+1)+' / '+PROBLEMS.length+' 題</span>';
+  $("probTitle").textContent=p.title;
+  $("probSub").textContent=p.goal+"。諗清楚先落子。";
+  $("stars").textContent="★".repeat(p.stars)+"☆".repeat(5-p.stars);
+  $("explain").className="explain";
+  setMsg("<b>黑先。</b>"+p.goal+"——點棋盤交叉點落子。");
+  renderBoard(); renderList(); updateMeta();
+  $("metaTime").textContent="0:00";
+}
+
+function finishProblem(viewed){
+  finished=true;
+  var p=PROBLEMS[cur];
+  if(!viewed&&!solved[cur]){
+    solved[cur]=1; streak++;
+    var praise=(misses===0&&hints===0)?"一次過解到，漂亮！":(hints>0?"解到喇，下次試下唔用提示。":"解到喇！");
+    setMsg("<b>正確！</b>"+praise+" 用時 "+fmtTime(Date.now()-startAt)+"。","good");
+  }else if(viewed){
+    setMsg("<b>答案路線行完。</b>睇完解說之後撳「重做」，自己行一次記得更牢。","good");
+  }else{
+    setMsg("<b>正確！</b>呢題你之前已經解過，再溫一次都好。","good");
+  }
+  $("explainText").textContent=p.explain;
+  $("explain").className="explain show";
+  renderList(); updateMeta();
+}
+
+function tryMove(x,y){
+  if(busy||finished) return;
+  if(board[y][x]!=="."){ setMsg("嗰度已經有子，揀個空嘅交叉點。","bad"); return; }
+  var key=x+","+y;
+  var step=node?node[key]:null;
+  if(!step){
+    /* 錯步：顯示一下再退回 */
+    var test=playMove(board,"B",x,y);
+    misses++; streak=0; updateMeta();
+    if(!test){
+      setMsg("<b>禁著點。</b>呢一點落唔到（落咗會無氣），諗下其他位置。","bad");
+      return;
+    }
+    busy=true;
+    var saved=board;
+    board=test.board; wrongPt=[x,y]; lastPt=[x,y]; renderBoard();
+    $("boardFrame").classList.add("shake");
+    setMsg("<b>唔係要點。</b>呢手唔啱，退回畀你再諗——先數氣，再搵眼形要點。","bad");
+    setTimeout(function(){
+      board=saved; wrongPt=null; lastPt=null; busy=false;
+      $("boardFrame").classList.remove("shake");
+      renderBoard();
+    },950);
+    return;
+  }
+  /* 正確 */
+  busy=true; hintPts=null; wrongPt=null;
+  var res=playMove(board,"B",x,y);
+  board=res.board; lastPt=[x,y]; moveNo++; clickSound(); renderBoard(); updateMeta();
+  var note=step.note||"好棋！";
+  if(step.w){
+    setMsg("<b>黑棋好棋。</b>"+note+" 白棋應招中……");
+    setTimeout(function(){
+      var wr=playMove(board,"W",step.w[0],step.w[1]);
+      if(wr){ board=wr.board; lastPt=step.w; clickSound(); }
+      node=step.next; busy=false; renderBoard(); updateMeta();
+      setMsg(note+" <b>輪到黑棋</b>，繼續落下一手。");
+    },620);
+  }else{
+    node=null; busy=false;
+    setMsg("<b>黑棋好棋。</b>"+note,"good");
+    setTimeout(function(){ finishProblem(false); },450);
+  }
+}
+
+function showHint(){
+  if(busy||finished||!node) return;
+  hints++; updateMeta();
+  hintPts=Object.keys(node).map(function(k){ var a=k.split(","); return [parseInt(a[0],10),parseInt(a[1],10)]; });
+  renderBoard();
+  setMsg("提示：閃緊藍圈嘅位置就係要點，諗下點解要落嗰度。");
+  setTimeout(function(){ hintPts=null; renderBoard(); },2400);
+}
+
+function showAnswer(){
+  if(busy) return;
+  var p=PROBLEMS[cur];
+  board=parseRows(p.rows); node=p.tree; moveNo=0; finished=false;
+  hintPts=null; wrongPt=null; lastPt=null; busy=true;
+  $("explain").className="explain";
+  renderBoard(); updateMeta();
+  setMsg("<b>答案路線：</b>黑棋逐步行畀你睇。");
+  function stepOnce(){
+    if(!node){ busy=false; finishProblem(true); return; }
+    var key=Object.keys(node)[0], step=node[key];
+    var a=key.split(","), bx=parseInt(a[0],10), by=parseInt(a[1],10);
+    var res=playMove(board,"B",bx,by);
+    if(res){ board=res.board; lastPt=[bx,by]; moveNo++; clickSound(); renderBoard(); updateMeta(); }
+    setMsg("<b>黑棋：</b>"+(step.note||""));
+    if(step.w){
+      setTimeout(function(){
+        var wr=playMove(board,"W",step.w[0],step.w[1]);
+        if(wr){ board=wr.board; lastPt=step.w; clickSound(); renderBoard(); }
+        node=step.next;
+        setTimeout(stepOnce,750);
+      },750);
+    }else{
+      node=null;
+      setTimeout(function(){ busy=false; finishProblem(true); },800);
+    }
+  }
+  setTimeout(stepOnce,500);
+}
+
+/* ---------- 控制 ---------- */
+$("btnPrev").addEventListener("click",function(){ if(!busy) loadProblem(cur-1); });
+$("btnNext").addEventListener("click",function(){ if(!busy) loadProblem(cur+1); });
+$("btnReset").addEventListener("click",function(){ if(!busy) loadProblem(cur); });
+$("btnHint").addEventListener("click",showHint);
+$("btnAnswer").addEventListener("click",showAnswer);
+$("btnRandom").addEventListener("click",function(){
+  if(busy) return;
+  var pool=[];
+  PROBLEMS.forEach(function(p,i){ if(!solved[i]&&i!==cur) pool.push(i); });
+  if(!pool.length){ setMsg("<b>全部題目都解完喇！</b>可以重做任何一題，或者挑戰自己唔用提示再行一次。","good"); return; }
+  loadProblem(pool[Math.floor(Math.random()*pool.length)]);
+});
+$("btnSound").addEventListener("click",function(){
+  soundOn=!soundOn;
+  this.textContent="落子聲："+(soundOn?"開":"關");
+  this.setAttribute("aria-pressed",soundOn?"true":"false");
+  if(soundOn) clickSound();
+});
+Array.prototype.forEach.call($("filters").querySelectorAll(".fbtn"),function(btn){
+  btn.addEventListener("click",function(){
+    filter=btn.getAttribute("data-f");
+    Array.prototype.forEach.call($("filters").querySelectorAll(".fbtn"),function(b){ b.classList.toggle("on",b===btn); });
+    renderList();
+  });
+});
+timerId=setInterval(function(){
+  if(!finished) $("metaTime").textContent=fmtTime(Date.now()-startAt);
+},500);
+
+loadProblem(0);
+</script>
+</body>
+</html>
