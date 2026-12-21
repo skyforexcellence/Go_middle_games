@@ -34,9 +34,10 @@
   a{color:var(--navy3)}
   @media (prefers-color-scheme: dark){ a{color:var(--sky)} }
   .wrap{max-width:1180px;margin:0 auto;padding:0 16px 40px}
+  @media (max-width:520px){ .wrap{padding:0 8px 32px} }
 
-  /* Hero */
   .hero{background:linear-gradient(120deg,var(--navy2) 0%,var(--navy) 55%,var(--navy3) 100%);color:#fff;border-radius:0 0 28px 28px;padding:26px 22px 22px;margin:0 -16px 18px;position:relative;overflow:hidden}
+  @media (max-width:520px){ .hero{margin:0 -8px 14px;padding:20px 16px 18px} }
   .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,212,0,.5),rgba(255,212,0,0) 65%)}
   .hero .stones{position:absolute;right:18px;bottom:14px;display:flex;gap:8px;z-index:1}
   .hero .stones i{width:34px;height:34px;border-radius:50%;display:block;box-shadow:0 4px 10px rgba(0,0,0,.35)}
@@ -44,18 +45,18 @@
   .hero .stones .w{background:radial-gradient(circle at 32% 28%,#fff,#cfd8e3 75%)}
   .hero h1{margin:0 0 6px;font-size:clamp(26px,5vw,40px);font-weight:900;letter-spacing:.02em;position:relative;z-index:1}
   .hero h1 .y{color:var(--yellow)}
-  .hero p{margin:0;color:#cfe2f7;font-size:15px;position:relative;z-index:1;max-width:560px;line-height:1.6}
+  .hero p{margin:0;color:#cfe2f7;font-size:15px;position:relative;z-index:1;max-width:620px;line-height:1.65}
   .hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
   .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
   .chip strong{color:var(--yellow)}
 
-  /* Layout */
-  .layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px;align-items:start}
+  .layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:18px;align-items:start}
   @media (max-width:880px){ .layout{grid-template-columns:1fr} }
   .card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px}
+  @media (max-width:520px){ .card{padding:12px 10px;border-radius:16px} }
   .prob-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .prob-title{font-size:21px;font-weight:900;margin:2px 0 2px}
-  .prob-sub{color:var(--muted);font-size:13.5px;margin:0}
+  .prob-sub{color:var(--muted);font-size:13.5px;margin:0;line-height:1.55}
   .badges{display:flex;gap:6px;flex-wrap:wrap}
   .badge{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--sky-soft);color:var(--navy)}
   @media (prefers-color-scheme: dark){ .badge{color:var(--sky)} }
@@ -64,12 +65,12 @@
   @media (prefers-color-scheme: dark){ .badge.cat{color:var(--lav)} }
   .stars{color:#f2b705;letter-spacing:2px;font-size:14px}
 
-  .board-box{margin:14px auto 6px;max-width:560px}
-  .board-frame{background:linear-gradient(145deg,#f4cf8e,#e6b96e);border-radius:14px;padding:10px;box-shadow:inset 0 0 0 2px rgba(122,90,46,.35),0 8px 22px rgba(122,90,46,.25)}
-  svg.board{display:block;width:100%;height:auto;touch-action:manipulation;outline:none}
+  .board-box{margin:12px auto 6px;max-width:640px}
+  .board-frame{background:linear-gradient(145deg,#f4cf8e,#e6b96e);border-radius:14px;padding:8px;box-shadow:inset 0 0 0 2px rgba(122,90,46,.35),0 8px 22px rgba(122,90,46,.25)}
+  @media (max-width:520px){ .board-frame{padding:4px;border-radius:10px} }
+  svg.board{display:block;width:100%;height:auto;touch-action:none;outline:none;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
   svg.board:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:8px}
-  .hit{cursor:pointer}
-  @keyframes pulse{0%{opacity:.95;r:16}50%{opacity:.35}100%{opacity:.95}}
+  @keyframes pulse{0%{opacity:.95}50%{opacity:.3}100%{opacity:.95}}
   .hint-ring{fill:none;stroke:#0e9bd8;stroke-width:4;animation:pulse 1s ease-in-out infinite;pointer-events:none}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
   .shake{animation:shake .3s ease-in-out 2}
@@ -91,12 +92,11 @@
   .meta-row{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:10px}
   .meta-row b{color:var(--ink)}
 
-  .explain{display:none;margin-top:12px;border-radius:14px;background:var(--yellow-soft);padding:13px 15px;line-height:1.7;font-size:15px}
+  .explain{display:none;margin-top:12px;border-radius:14px;background:var(--yellow-soft);padding:13px 15px;line-height:1.75;font-size:15px}
   .explain.show{display:block}
   .explain h3{margin:0 0 4px;font-size:15px}
   .explain p{margin:0}
 
-  /* Side panel */
   .panel h2{font-size:17px;margin:0 0 10px;font-weight:900}
   .progress-track{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
   .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--yellow));border-radius:999px;transition:width .5s ease}
@@ -114,7 +114,7 @@
   .pbtn .s{font-size:12px;color:var(--muted)}
   .pbtn .done{position:absolute;top:8px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--good);color:#fff;font-size:13px;font-weight:900;display:none;align-items:center;justify-content:center}
   .pbtn.solved .done{display:flex}
-  .side-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:12px}
+  .side-note{font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:12px}
 
   details.how{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 16px}
   details.how summary{font-weight:900;cursor:pointer;padding:12px 0;font-size:15px}
@@ -140,9 +140,10 @@
 <div class="wrap">
   <header class="hero">
     <h1>圍棋中盤攻防 <span class="y">一級至一段</span></h1>
-    <p>三章十二個互動課題：第一章搵急所、第二章練手筋、第三章學技巧。點交叉點落子，白棋會自動應招；諗清楚先落，錯步會退回畀你再試。</p>
+    <p>三章十二個中盤攻防課題，每題正解 5–9 手：有誘餌手、次序關鍵，要讀征子、封鎖、棄子同借勁。點交叉點落子，白棋會抵抗應招；諗清楚先落，錯步會退回畀你再試。</p>
     <div class="chips">
       <span class="chip">課題 <strong>12 個</strong></span>
+      <span class="chip">正解 <strong>5–9 手</strong></span>
       <span class="chip">三章 <strong>急所・手筋・技巧</strong></span>
       <span class="chip">已解 <strong id="chipSolved">0 / 12</strong></span>
       <span class="chip">連對 <strong id="chipStreak">0</strong></span>
@@ -175,14 +176,14 @@
         <button class="btn" id="btnSound" type="button" aria-pressed="true">落子聲：開</button>
       </div>
       <div class="meta-row">
-        <span>步數 <b id="metaMove">黑先</b></span>
+        <span>進度 <b id="metaMove">黑先</b></span>
         <span>用時 <b id="metaTime">0:00</b></span>
         <span>錯步 <b id="metaMiss">0</b></span>
         <span>提示 <b id="metaHint">0</b></span>
       </div>
 
       <div class="explain" id="explain">
-        <h3>解說</h3>
+        <h3>解說（包括誘餌手點解唔得）</h3>
         <p id="explainText"></p>
       </div>
     </section>
@@ -200,17 +201,17 @@
         <button class="fbtn" type="button" data-f="技巧">第三章・技巧</button>
       </div>
       <div class="plist" id="plist"></div>
-      <p class="side-note">做題貼士：先睇邊串棋薄、邊度係連接點同出路口。攻擊唔一定打吃，封路、斷連、奪要點往往更先手。</p>
+      <p class="side-note">做題貼士：落子之前先問三句——邊串棋薄？連接點同出路口喺邊？邊手係誘餌（直接打吃／救子）？次序錯一手，成題就唔成立。</p>
     </aside>
   </div>
 
   <details class="how">
     <summary>點玩？</summary>
     <ul>
-      <li>全部課題都係<strong>黑先攻防</strong>：點（撳）棋盤交叉點落黑子。</li>
-      <li>落啱，白棋會自動應招，你再落下一手，直至完成正解路線。</li>
+      <li>全部課題都係<strong>黑先攻防</strong>，正解 5–9 手：點（撳）棋盤交叉點落黑子。</li>
+      <li>落啱，白棋會自動抵抗應招，你再落下一手，直至完成正解路線。</li>
       <li>落錯唔會扣分，棋子會退回，畀你再諗；用「提示」會閃示要點位置。</li>
-      <li>「睇答案」會自動行一次正解路線，之後顯示解說。</li>
+      <li>「睇答案」會自動行一次正解路線，之後顯示解說，包括誘餌手點解唔得。</li>
       <li>鍵盤：點選棋盤後用方向鍵移動光圈，Enter 落子。</li>
     </ul>
   </details>
@@ -220,8 +221,8 @@
     <p class="sub">三章課題背後，最常用嘅四個判斷。</p>
     <div class="tip-grid">
       <div class="tip a"><h3>急所先行</h3><p>連接點、眼形要點、出路口，通常得一個。搶先佔住急所，對方整唔到形，攻擊就成功一半。</p></div>
-      <div class="tip b"><h3>封路勝打吃</h3><p>貼身打吃往往幫對方逃走。鎮頭、飛封、夾攻先封出路同援軍，之後再收氣，先係正確次序。</p></div>
-      <div class="tip c"><h3>手筋斷薄形</h3><p>挖斷、點入、雙打吃都係攻擊斷點。見到斜連、虎口、薄形，先搵共同斷點，唔好逐隻子追。</p></div>
+      <div class="tip b"><h3>封路勝打吃</h3><p>貼身打吃往往幫對方延氣逃走。鎮封、飛封、枷封先封出路同援軍，之後再收氣，先係正確次序。</p></div>
+      <div class="tip c"><h3>手筋斷薄形</h3><p>挖斷、征子方向、連環撲都係攻擊斷點同氣緊。見到斜連、薄形，先搵共同斷點，唔好逐隻子追。</p></div>
       <div class="tip d"><h3>棄子要轉換</h3><p>死子唔好死守。棄子換到提子、厚勢、先手或者實地，就係轉換得利；先手逼應，自己整形一樣贏。</p></div>
     </div>
   </section>
@@ -234,13 +235,11 @@
 </div>
 <script>
 "use strict";
-/* ---------- 正解樹工具 ----------
-   lin([[黑x,黑y, 白x,白y, 說明], ...]) 建立一條正解路線；
-   最後一手白棋用 null 代表完成。分支題用 Object.assign 合併多條路線。 */
+/* 正解樹：每題 lines 係一條或多條正解路線（黑、白交替），
+   每步 [黑x,黑y,白x,白y,說明]，最後一手白棋用 null 代表完成。 */
 function lin(steps){
   if(!steps.length) return null;
-  var s=steps[0], rest=steps.slice(1);
-  var node={};
+  var s=steps[0], rest=steps.slice(1), node={};
   node[s[0]+","+s[1]]={
     w:(s[2]===null||s[2]===undefined)?null:[s[2],s[3]],
     note:s[4]||"",
@@ -248,72 +247,646 @@ function lin(steps){
   };
   return node;
 }
-function merge(){ var o={}; for(var i=0;i<arguments.length;i++){ var t=arguments[i]; for(var k in t) o[k]=t[k]; } return o; }
-
+function buildTree(lines){
+  var root={};
+  lines.forEach(function(steps){
+    var t=lin(steps);
+    for(var k in t) root[k]=t[k];
+  });
+  return root;
+}
 var PROBLEMS=[
-{title:"奪眼形要點",level:"一級",cat:"急所",chap:"第一章・中盤攻擊的急所",stars:2,goal:"黑先攻・奪要點破眼形",
- rows:[".BBBB..","BWWWWB.","BW..WB.","BW.WWB.","BWWWWB.",".BBBB.."],
- tree:lin([[2,2,null,null,"佔住眼形要點！白棋剩返兩個分開空點，填邊一點都會被反提，眼形已破。"]]),
- explain:"中盤攻擊唔一定要即刻提子。白棋被圍住之後，眼形要點係同時連住三個空點嗰一點；黑棋先佔，白棋無論填邊個空點都只會自緊一氣、被黑棋反提。先奪要點，白形就無得整形做眼，黑棋之後從容收氣就得。"},
-{title:"阻止對方整形",level:"一級",cat:"急所",chap:"第一章・中盤攻擊的急所",stars:3,goal:"黑先攻・斷連接",
- rows:["BB..BB.","B.W.WB.","BBB.WB.",".BB.BB.","..B...."],
- tree:lin([[3,1,2,0,"搶佔連接點！白棋左右兩串被分開，只可以先救左邊。"],
-           [3,2,null,null,"右邊兩子無氣被提。白棋整唔到形，黑棋攻擊得手。"]]),
- explain:"白棋兩串棋靠中間一點連接整形，嗰點就係急所。黑棋搶先佔住，白棋左右不能兼顧：救左邊，右邊兩子就被提走。如果黑棋心急先打吃右邊，白棋連接之後氣數充足，反而整形成功。攻擊薄形，先斷連接點。"},
-{title:"攻擊薄形・雙打吃",level:"一級",cat:"急所",chap:"第一章・中盤攻擊的急所",stars:2,goal:"黑先攻・雙打吃薄形",
- rows:["BB..B..","BBW.B..","BBBWB..","BBB.B..","..B...."],
- tree:lin([[3,1,2,0,"一手同時打吃兩隻白子！白棋只救到上面一隻。"],
-           [3,3,null,null,"下面白子被提。薄形斷點多，黑棋一打吃就得利。"]]),
- explain:"白棋兩隻子斜住、斷點多，係典型薄形。黑棋落喺兩隻子共同嘅氣上，形成雙打吃，白棋救一隻就失一隻。中盤見到對方薄形，唔好逐隻追，先搵共同斷點。"},
-{title:"鎮頭封路",level:"一段",cat:"急所",chap:"第一章・中盤攻擊的急所",stars:3,goal:"黑先攻・鎮頭封出路",
- rows:["BBB.BB.","BBW.BB.","BBW.BB.","BBWWBB.",".BBBB.."],
- tree:lin([[3,0,3,1,"鎮住出路口！白棋試圖衝出走廊。"],
-           [3,2,null,null,"出路已封，成串白棋被提。鎮頭一手，勝過逐氣追趕。"]]),
- explain:"白棋沿住黑牆邊逃走，真正急所唔係貼身打吃，而係前面出路口。黑棋鎮頭封路，白棋喺走廊入面無眼又無氣，衝邊度都只剩一氣，最後成串被提。攻擊逃棋，先封頭，後收氣。"},
-{title:"飛攻封連接",level:"一段",cat:"手筋",chap:"第二章・中盤攻防的手筋",stars:3,goal:"黑先攻・飛封援軍",
- rows:["BBBBBB.","BWWW..B","BBBBB.B",".BBB.W.","..B...."],
- tree:lin([[5,2,4,1,"飛封連接點！白棋連唔返右下援軍，只可以向前衝。"],
-           [5,1,null,null,"白棋四子被提。飛攻封路，比直接打吃更狠。"]]),
- explain:"黑棋用飛（小飛）封住白棋連回援軍嘅一點。如果黑棋直接打吃，白棋反而可以落喺封鎖點連接援軍逃走。先飛封、後打吃，白棋無路可走，四子被提。中盤攻防，封連接往往比打吃優先。"},
-{title:"點入破形",level:"一級",cat:"手筋",chap:"第二章・中盤攻防的手筋",stars:3,goal:"黑先攻・點入眼形",
- rows:["...B..WW","...BW..W","...BWWWW","....BBBB","..W..B.."],
- tree:lin([[5,1,4,0,"點入眼形要點！白棋扳住想保住眼形。"],
-           [5,0,6,1,"再緊一氣，逼白棋提走兩隻黑子。"],
-           [5,1,null,null,"提子之後白棋只剩一個眼位兼一氣，眼形已破，黑棋殺棋成功。"]]),
- explain:"白棋眼形望落唔細，但要點只有一個。黑棋點入之後，白棋扳、提子，眼形一步步縮細，最後只剩一個空點，兼且只剩一氣。點入嘅威力，係逼對方自己填細眼形；中盤攻擊厚形，要搵眼形要點，唔好亂打吃。"},
-{title:"挖斷",level:"一級",cat:"手筋",chap:"第二章・中盤攻防的手筋",stars:3,goal:"黑先攻・挖斷薄形",
- rows:[".BBBBB.","BBWW..B","BBW.BB.","BBB..W.","....B.."],
- tree:lin([[3,2,4,1,"挖入兩隻白子之間！白棋向前逃，想連回右邊。"],
-           [5,1,null,null,"白棋四子被提。挖斷之後，白棋兩邊氣都唔夠。"]]),
- explain:"挖，係落喺對方兩隻子之間嘅斷點。黑棋一挖，白棋形狀即刻變薄：向前逃就被封尾，唔逃又無眼。最後四子被提。見到對方斜連、虎口等薄形，挖斷通常係第一手筋。"},
-{title:"夾攻",level:"一段",cat:"手筋",chap:"第二章・中盤攻防的手筋",stars:3,goal:"黑先攻・上下夾攻",
- rows:["BBBBB..","BWW..B.","BB.BB..",".B..BW.","..B...."],
- tree:lin([[2,2,3,1,"從下方夾住白棋出路！白棋向前衝想連回援軍。"],
-           [4,1,null,null,"白棋三子被提。上下夾攻，白棋無處整形。"]]),
- explain:"黑棋上方有牆，下方再夾一手，白棋出路同連接點同時被封。白棋向前衝只會自緊一氣，三子被提。夾攻嘅要訣係配合已有厚勢：唔使四面包圍，封住兩個方向已經夠。"},
-{title:"靠壓封援",level:"一段",cat:"技巧",chap:"第三章・中盤攻防的技巧",stars:4,goal:"黑先攻・靠壓兩串棋",
- rows:[".BBBB.",".BWB..",".BWB..",".BW..B",".BBB.B","..BBW."],
- tree:lin([[4,4,3,3,"靠壓援子，封住連接點！白棋主串試圖衝出。"],
-           [4,3,null,null,"白棋四子被提。靠壓一手，同時威脅援軍同主串。"]]),
- explain:"黑棋靠住白棋援子落子，表面係壓援軍，實際封死主串連接點。白棋主串衝出只剩一氣，四子被提；援子亦被壓住幫唔到手。靠壓係中盤常用技巧：一手同時攻擊兩串棋，對方好難兼顧。"},
-{title:"棄子轉換・倒脫靴",level:"一段",cat:"技巧",chap:"第三章・中盤攻防的技巧",stars:4,goal:"黑先攻・棄子反提",
- rows:["..BBBBBW.","..BBB.W.B","..B.B.WBB","..BBB..WW","..BBBBBBB"],
- tree:lin([[7,1,8,0,"送四子畀白棋提！黑棋唔救死子，反而利用提子後嘅空位。"],
-           [7,1,8,1,"喺空位打吃，白棋連接自救。"],
-           [8,2,null,null,"倒脫靴！反提三隻白子，黑棋棄子轉換成功。"]]),
- explain:"角上四隻黑子望落死梗，但黑棋唔救反送：畀白棋提走之後，角上白子氣緊，黑棋喺空位打吃再反提三子。中盤攻防唔好死守每一隻子；棄子如果換到提子、厚勢或者先手，就係轉換得利。"},
-{title:"借勁攻擊・連環撲",level:"一段",cat:"技巧",chap:"第三章・中盤攻防的技巧",stars:4,goal:"黑先攻・借厚勢緊氣",
- rows:[".BBBBBBB",".B.WWWWB",".BW.BBWB",".BWWWWWB",".BBBBBBB"],
- tree:lin([[2,1,3,2,"借黑棋外勢緊氣！白棋提走入面兩隻黑子。"],
-           [4,2,5,2,"再撲一子，白棋再提。"],
-           [4,2,null,null,"連環撲成功，成串白棋反提走。借勁攻擊，勢力變實地。"]]),
- explain:"黑棋外圍厚勢唔係擺設：先緊白棋外氣，逼白棋提子；提完之後白形變細，黑棋再撲一子，白棋提完只剩一氣，成串被反提。借勁攻擊嘅重點，係用厚勢壓縮對方眼形同氣數，再用手筋收尾。"},
-{title:"先手得利",level:"一級",cat:"技巧",chap:"第三章・中盤攻防的技巧",stars:3,goal:"黑先攻・先手整形得利",
- rows:[".WBBBBBBB",".WB..WW.B",".WBBBBBBB"],
- tree:lin([[7,1,3,1,"先手打吃入面白子！白棋落子想縮細黑棋眼形。"],
-           [4,1,null,null,"一提三子，黑棋成兩隻眼兼得地。先手得利，攻防一體。"]]),
- explain:"黑棋先手打吃，白棋唔應唔得；白棋落子破眼，反而一齊被提。提子之後黑棋有兩隻眼，形狀安定，仲取得實地。中盤攻防唔一定殺棋先叫成功：用先手逼對方應招，自己整形得利，一樣係好棋。"}
+ {
+  "title": "斷連雙攻",
+  "level": "一級",
+  "cat": "急所",
+  "chap": "第一章・中盤攻擊的急所",
+  "stars": 3,
+  "goal": "黑先・斷連接，左右雙攻",
+  "rows": [
+   ".............",
+   ".BBBB....B...",
+   ".BWW.BB..WW..",
+   "..BW.WWB..W..",
+   "..B.BW.......",
+   "....BBB......",
+   "..B.........."
+  ],
+  "lines": [
+   [
+    [
+     4,
+     3,
+     6,
+     4,
+     "斷連接點！右邊三子被打吃，白棋只可以先救右邊。"
+    ],
+    [
+     4,
+     2,
+     3,
+     4,
+     "再打吃左邊主串，白棋向下逃。"
+    ],
+    [
+     3,
+     5,
+     null,
+     null,
+     "左邊四子被提。斷一點，兩邊同時受攻。"
+    ]
+   ]
+  ],
+  "explain": "兩串白棋靠中間一點連接，嗰點就係急所。黑棋先斷，白棋救右邊就失左邊；如果白棋救左邊，右邊三子被提之餘，左邊氣數仍然緊，最後一樣被提。誘餌手係直接打吃左邊：白棋即刻連接兩串，氣數互通，黑棋再攻唔入。雙攻嘅要訣係先斷連接，唔好逐串追。"
+ },
+ {
+  "title": "鎮封出路",
+  "level": "一段",
+  "cat": "急所",
+  "chap": "第一章・中盤攻擊的急所",
+  "stars": 4,
+  "goal": "黑先・鎮封逃棋出路",
+  "rows": [
+   ".........BBB.",
+   ".........WWB.",
+   "...........BB",
+   "....BW.....B.",
+   "....WW.......",
+   ".............",
+   "............."
+  ],
+  "lines": [
+   [
+    [
+     8,
+     2,
+     8,
+     1,
+     "鎮封出路口！唔貼身打吃，白棋只可以沿邊逃。"
+    ],
+    [
+     7,
+     1,
+     8,
+     0,
+     "再封一手，白棋沿邊線掙扎。"
+    ],
+    [
+     10,
+     2,
+     9,
+     2,
+     "緊氣。白棋回頭想連回右邊。"
+    ],
+    [
+     9,
+     3,
+     7,
+     0,
+     "封死回頭路，白棋只剩一氣。"
+    ],
+    [
+     6,
+     0,
+     null,
+     null,
+     "六子被提。鎮封在先，追殺在後。"
+    ]
+   ]
+  ],
+  "explain": "白棋想向左逃去同伴嗰邊，急所係出路口，唔係貼身打吃。黑棋先鎮封，白棋沿邊逃每一手都只剩兩氣，黑棋逐手封、逐手緊，最後提六子。誘餌手係直接打吃：白棋向下延氣，三氣在手，輕鬆連回下方同伴。攻擊逃棋，先封頭，後收氣。"
+ },
+ {
+  "title": "飛封連接點",
+  "level": "一段",
+  "cat": "急所",
+  "chap": "第一章・中盤攻擊的急所",
+  "stars": 4,
+  "goal": "黑先・飛封連接點",
+  "rows": [
+   "..BB.........",
+   ".BWW.........",
+   ".B..B........",
+   ".B......BW...",
+   "..B..B..WW...",
+   ".............",
+   "............."
+  ],
+  "lines": [
+   [
+    [
+     4,
+     3,
+     3,
+     2,
+     "飛封連接點！白棋向下衝，想連回下方。"
+    ],
+    [
+     3,
+     3,
+     2,
+     2,
+     "封住衝出點，白棋回頭延氣。"
+    ],
+    [
+     2,
+     3,
+     4,
+     1,
+     "緊氣。白棋向上逃。"
+    ],
+    [
+     5,
+     1,
+     4,
+     0,
+     "打吃，白棋沿邊掙扎。"
+    ],
+    [
+     5,
+     0,
+     null,
+     null,
+     "六子被提。飛封一手，勝過貼身打吃。"
+    ]
+   ]
+  ],
+  "explain": "黑棋用飛封住白棋連回下方嘅一點，白棋向上、向下衝都只剩兩氣，最後沿邊被提六子。誘餌手係直接打吃右邊：白棋向下延氣，三氣在手，連回下方同伴，黑棋厚勢變成廢棋。封連接點往往比打吃優先，呢個就係急所判斷。"
+ },
+ {
+  "title": "棄子封口奪眼",
+  "level": "一級",
+  "cat": "急所",
+  "chap": "第一章・中盤攻擊的急所",
+  "stars": 3,
+  "goal": "黑先・唔救一子，先封口奪眼",
+  "rows": [
+   "..BBBBBB......",
+   ".BBWWWWB......",
+   ".BW..WWB.WW...",
+   ".BW.WWW.WWBW..",
+   ".BWWWWWB...W..",
+   "..BBBBBB......"
+  ],
+  "lines": [
+   [
+    [
+     7,
+     3,
+     10,
+     4,
+     "封口！右邊黑子被打吃都唔救，先斷白棋出路。白棋提一子反擊。"
+    ],
+    [
+     3,
+     2,
+     4,
+     2,
+     "點入眼形要點，白棋打吃。"
+    ],
+    [
+     3,
+     3,
+     null,
+     null,
+     "提十七子！棄一子，殺大龍，轉換大得利。"
+    ]
+   ]
+  ],
+  "explain": "右邊一隻黑子被打吃，救佢係誘餌：白棋即刻由缺口連出，成串白棋氣數大增，眼形完整。黑棋唔救一子，先封口，白棋提一子都補唔返；再點入眼形要點，白棋打吃之後黑棋一提十七子。先點入眼形亦唔得：未封口，白棋有外氣，黑棋點入嘅子會被反提。次序係封口在先，奪眼在後。"
+ },
+ {
+  "title": "征子方向",
+  "level": "一級",
+  "cat": "手筋",
+  "chap": "第二章・中盤攻防的手筋",
+  "stars": 3,
+  "goal": "黑先・打吃方向決定征子成敗",
+  "rows": [
+   "..BBBB.......",
+   ".BB..........",
+   "BBW....WW....",
+   "BBWBB.W..W...",
+   "BB.....WW....",
+   "...BB........",
+   ".B...........",
+   "...BB........"
+  ],
+  "lines": [
+   [
+    [
+     3,
+     2,
+     2,
+     4,
+     "向右打吃，逼白棋向下逃入征子。"
+    ],
+    [
+     3,
+     4,
+     2,
+     5,
+     "再打吃，白棋繼續向下。"
+    ],
+    [
+     1,
+     5,
+     2,
+     6,
+     "換邊打吃，唔畀白棋轉向。"
+    ],
+    [
+     3,
+     6,
+     2,
+     7,
+     "打吃到邊線，白棋無路可走。"
+    ],
+    [
+     1,
+     7,
+     null,
+     null,
+     "征子成功，六子被提。"
+    ]
+   ]
+  ],
+  "explain": "白棋兩子得兩氣，打吃方向決定一切。向右打吃，白棋被逼向下，黑棋左右交替打吃，征子到邊線提六子。誘餌手係向下打吃：白棋向右逃，三氣在手，直奔右邊同伴，征子不利。落子之前要先讀征子路線同引征子嘅子喺邊邊，呢個係一級必須過關嘅計算。"
+ },
+ {
+  "title": "枷封追殺",
+  "level": "一段",
+  "cat": "手筋",
+  "chap": "第二章・中盤攻防的手筋",
+  "stars": 4,
+  "goal": "黑先・枷封出路追殺",
+  "rows": [
+   ".BBB...B.....",
+   ".BWW.........",
+   ".B...........",
+   ".B......W....",
+   "..B....WW....",
+   ".....B.......",
+   "............."
+  ],
+  "lines": [
+   [
+    [
+     4,
+     2,
+     4,
+     1,
+     "枷封出路口！唔貼身打吃，白棋向上衝。"
+    ],
+    [
+     5,
+     1,
+     4,
+     0,
+     "打吃，白棋沿邊逃。"
+    ],
+    [
+     2,
+     2,
+     3,
+     2,
+     "緊氣。白棋回頭想連回下方。"
+    ],
+    [
+     3,
+     3,
+     5,
+     0,
+     "封死回頭路，白棋只剩一氣。"
+    ],
+    [
+     6,
+     0,
+     null,
+     null,
+     "六子被提。枷封追殺成功。"
+    ]
+   ]
+  ],
+  "explain": "黑棋枷封出路口，白棋向上衝、向下衝都只剩兩氣，黑棋逐手緊氣，最後提六子。誘餌手係直接打吃：白棋向下延氣，三氣在手，連回下方同伴。枷嘅威力係封住兩個方向嘅出路，唔使貼身，唔畀對方借打吃延氣。"
+ },
+ {
+  "title": "連環撲氣緊",
+  "level": "一段",
+  "cat": "手筋",
+  "chap": "第二章・中盤攻防的手筋",
+  "stars": 4,
+  "goal": "黑先・先封口，後連環撲",
+  "rows": [
+   "..BBBBBBBB....",
+   ".BBWWWWWWB....",
+   ".BW.BB.WWB.W..",
+   ".BWWWWWW.BWWB.",
+   ".BBBBBBBB...W.",
+   "...B.........."
+  ],
+  "lines": [
+   [
+    [
+     8,
+     3,
+     12,
+     2,
+     "先封口！白棋打吃右邊黑子反擊，黑棋唔理。"
+    ],
+    [
+     3,
+     2,
+     6,
+     2,
+     "撲入！白棋提三子。"
+    ],
+    [
+     4,
+     2,
+     3,
+     2,
+     "再撲一子，白棋打吃。"
+    ],
+    [
+     5,
+     2,
+     null,
+     null,
+     "氣緊反提，成串白棋被提。連環撲成功。"
+    ]
+   ]
+  ],
+  "explain": "次序係關鍵：先封口，斷白棋外氣；再連環撲，逼白棋自己填細眼形，最後氣緊反提成串。誘餌手係未封口就撲：白棋提子之後仲有外氣，黑棋再撲只會自緊一氣，撲唔死。白棋打吃右邊黑子係反擊，但一子換成串，黑棋唔使應。"
+ },
+ {
+  "title": "挖斷斜連",
+  "level": "一級",
+  "cat": "手筋",
+  "chap": "第二章・中盤攻防的手筋",
+  "stars": 4,
+  "goal": "黑先・挖斷斜連薄形",
+  "rows": [
+   ".............",
+   "...BB........",
+   "..BW.BB..B...",
+   "..B.W..B.WW..",
+   ".....WB...W..",
+   "....BB.......",
+   ".............",
+   "............."
+  ],
+  "lines": [
+   [
+    [
+     4,
+     2,
+     3,
+     3,
+     "挖斷斜連！白棋連接自救。"
+    ],
+    [
+     5,
+     3,
+     4,
+     4,
+     "再斷一邊，白棋連接尾巴。"
+    ],
+    [
+     3,
+     4,
+     null,
+     null,
+     "五子被提。斜連薄形，挖斷即破。"
+    ]
+   ],
+   [
+    [
+     3,
+     3,
+     4,
+     2,
+     "挖斷斜連另一邊！白棋連接自救。"
+    ],
+    [
+     5,
+     3,
+     4,
+     4,
+     "再斷一邊，白棋連接尾巴。"
+    ],
+    [
+     3,
+     4,
+     null,
+     null,
+     "五子被提。斜連薄形，挖斷即破。"
+    ]
+   ]
+  ],
+  "explain": "白棋三子斜連，斷點多，係典型薄形。黑棋挖入斷點，白棋連接一邊，另一邊又被斷，最後五子被提；挖邊一邊都得，重點係挖入斜連之間。誘餌手係打吃尾巴：白棋連接之後三氣在手，成串連成一體，黑棋再攻唔入。見到斜連、虎口，先搵挖斷點。"
+ },
+ {
+  "title": "倒脫靴",
+  "level": "一段",
+  "cat": "技巧",
+  "chap": "第三章・中盤攻防的技巧",
+  "stars": 5,
+  "goal": "黑先・送子反提",
+  "rows": [
+   "..BBBBBB.....",
+   ".BWWWWWB.....",
+   ".BWBBBWB.....",
+   ".BWB..WB.....",
+   ".BWWWWWB.....",
+   "..BBBBBB....."
+  ],
+  "lines": [
+   [
+    [
+     4,
+     3,
+     5,
+     3,
+     "送五子畀白棋提！唔救死子，利用提子後嘅空位。"
+    ],
+    [
+     4,
+     2,
+     3,
+     2,
+     "點入空位中央，白棋打吃。"
+    ],
+    [
+     4,
+     3,
+     3,
+     3,
+     "延氣，白棋再打吃。"
+    ],
+    [
+     5,
+     2,
+     null,
+     null,
+     "倒脫靴！反提成串白棋。"
+    ]
+   ]
+  ],
+  "explain": "入面五隻黑子救唔返，救子係誘餌。黑棋反送一子，畀白棋提走五子；提完之後白形變細、氣數緊，黑棋點入中央，逐手延氣，最後反提成串。呢招叫倒脫靴：棄子唔係認輸，係利用對方提子後嘅氣緊反擊。送子位置亦要啱：送另一邊，白棋提子後空位形狀唔同，黑棋點入會被反提。落子之前要讀到提子之後嘅形狀，唔好見子被打吃就救。"
+ },
+ {
+  "title": "靠壓借勁",
+  "level": "一段",
+  "cat": "技巧",
+  "chap": "第三章・中盤攻防的技巧",
+  "stars": 4,
+  "goal": "黑先・靠壓借勁封主串",
+  "rows": [
+   "..BB.B.......",
+   ".BWW.........",
+   ".BW..BB..B...",
+   "..B..WWB.WW..",
+   ".B..BWW...W..",
+   ".....BWB.....",
+   "......B......",
+   "............."
+  ],
+  "lines": [
+   [
+    [
+     4,
+     3,
+     7,
+     4,
+     "靠壓右邊白棋，打吃逼應！白棋連接自救。"
+    ],
+    [
+     4,
+     2,
+     4,
+     1,
+     "借勁封主串出路，白棋向上衝。"
+    ],
+    [
+     5,
+     1,
+     4,
+     0,
+     "打吃，白棋沿邊掙扎。"
+    ],
+    [
+     3,
+     2,
+     null,
+     null,
+     "主串五子被提。靠壓一手，同時封死兩個方向。"
+    ]
+   ]
+  ],
+  "explain": "次序係關鍵：先靠壓右邊白棋打吃逼應，靠壓石同時封死主串向下連接嘅一點；白棋應招之後，黑棋再封主串出路，向上追殺提五子。誘餌手係直接封主串：白棋向下延氣，連回右邊同伴，成串逃出。白棋如果唔應靠壓，右邊五子被提，一樣轉換得利。借勁攻擊係用一手同時威脅兩串棋。"
+ },
+ {
+  "title": "撲入緊氣連接",
+  "level": "一級",
+  "cat": "技巧",
+  "chap": "第三章・中盤攻防的技巧",
+  "stars": 4,
+  "goal": "黑先・先逼應封口，後撲入緊氣",
+  "rows": [
+   ".BWBB........",
+   "..W.B........",
+   "..BWBB..B....",
+   ".BBW.BB.WW...",
+   "..B..B...W...",
+   "...B.........",
+   ".............",
+   "............."
+  ],
+  "lines": [
+   [
+    [
+     1,
+     1,
+     3,
+     1,
+     "打吃上方援軍逼連接，封死缺口！"
+    ],
+    [
+     4,
+     3,
+     9,
+     5,
+     "撲入打吃，白棋無處延氣。"
+    ],
+    [
+     3,
+     4,
+     null,
+     null,
+     "提子連接，左右黑棋連成一體。"
+    ]
+   ]
+  ],
+  "explain": "白棋兩子切斷左右黑棋，仲有一個外氣缺口。黑棋先打吃上方援軍，逼白棋連接，缺口自己封死；再撲入打吃，白棋無處延氣，黑棋提子連接左右。誘餌手係未封口就撲入：白棋由缺口連回援軍，氣數大增，切斷點仍然存在。撲入之前先緊外氣，次序唔可以錯。"
+ },
+ {
+  "title": "先手次序",
+  "level": "一級",
+  "cat": "技巧",
+  "chap": "第三章・中盤攻防的技巧",
+  "stars": 3,
+  "goal": "黑先・先打吃援軍，後封主串",
+  "rows": [
+   "..BB.B.......",
+   ".BWW.........",
+   ".BW......B...",
+   "..B......WW..",
+   "..BWWB....W..",
+   ".B..B........",
+   ".............",
+   "............."
+  ],
+  "lines": [
+   [
+    [
+     3,
+     3,
+     3,
+     5,
+     "先打吃下方援軍，封住連接點！白棋連接自救。"
+    ],
+    [
+     4,
+     2,
+     4,
+     1,
+     "再封主串出路，白棋向上衝。"
+    ],
+    [
+     5,
+     1,
+     4,
+     0,
+     "打吃，白棋沿邊掙扎。"
+    ],
+    [
+     3,
+     2,
+     null,
+     null,
+     "主串五子被提。先手次序啱，封鎖先成立。"
+    ]
+   ]
+  ],
+  "explain": "兩手棋次序唔可以調轉。先打吃下方援軍，封住主串向下連接嘅一點，白棋應招之後黑棋再封主串，向上追殺提五子。誘餌手係直接封主串：白棋向下延氣，連回下方援軍，成串逃出封鎖。先手逼應唔係為咗打吃本身，係為咗封住對方嘅連接點。"
+ }
 ];
+PROBLEMS.forEach(function(p){
+  p.tree=buildTree(p.lines);
+  p.plies=p.lines[0].length*2-1;
+  p.blackMoves=p.lines[0].length;
+});
 
 /* ---------- 棋盤邏輯 ---------- */
 function parseRows(rows){ return rows.map(function(r){return r.split("");}); }
@@ -332,7 +905,6 @@ function groupAndLibs(b,x,y){
   }
   return {stones:stones,libs:Object.keys(libs)};
 }
-/* 落子，成功回傳 {board,captured}，唔合法回傳 null */
 function playMove(board,color,x,y){
   if(y<0||y>=board.length||x<0||x>=board[0].length) return null;
   if(board[y][x]!==".") return null;
@@ -350,15 +922,17 @@ function playMove(board,color,x,y){
       }
     }
   }
-  if(groupAndLibs(b,x,y).libs.length===0) return null; /* 禁著點 */
+  if(groupAndLibs(b,x,y).libs.length===0) return null;
   return {board:b,captured:captured};
 }
 
 /* ---------- 狀態 ---------- */
 var cur=0, board=null, node=null, moveNo=0, misses=0, hints=0;
 var solved={}, streak=0, busy=false, finished=false, filter="all";
-var startAt=Date.now(), timerId=null, soundOn=true, audioCtx=null;
-var cursor={x:1,y:1}, hintPts=null, wrongPt=null, lastPt=null;
+var startAt=Date.now(), soundOn=true, audioCtx=null;
+var cursor={x:1,y:1}, showCursor=false, hintPts=null, wrongPt=null, lastPt=null;
+var generation=0; /* 防止舊題嘅延遲應招落入新題 */
+var CELL=52, PAD=34;
 
 function $(id){ return document.getElementById(id); }
 function fmtTime(ms){ var s=Math.floor(ms/1000); return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2); }
@@ -374,87 +948,73 @@ function clickSound(){
   }catch(e){}
 }
 
-/* ---------- 繪製棋盤 ---------- */
+/* ---------- 繪製棋盤（唔喺 focus/blur 重繪，避免食咗 click） ---------- */
 function renderBoard(){
-  var p=PROBLEMS[cur], rows=board.length, cols=board[0].length;
-  var cell=56, pad=34, W=pad*2+cell*(cols-1), H=pad*2+cell*(rows-1);
-  var s='<svg class="board" id="boardSvg" viewBox="0 0 '+W+' '+H+'" tabindex="0" role="application" aria-label="棋盤，用方向鍵移動，Enter 落子">';
+  var rows=board.length, cols=board[0].length;
+  var W=PAD*2+CELL*(cols-1), H=PAD*2+CELL*(rows-1);
+  var hadFocus=document.activeElement&&document.activeElement.id==="boardSvg";
+  var s='<svg class="board" id="boardSvg" viewBox="0 0 '+W+' '+H+'" tabindex="0" role="application" aria-label="棋盤，點交叉點落子；或用方向鍵移動，Enter 落子">';
   s+='<defs>'
     +'<radialGradient id="gB" cx="35%" cy="30%"><stop offset="0%" stop-color="#6a6a6a"/><stop offset="70%" stop-color="#111"/></radialGradient>'
     +'<radialGradient id="gW" cx="35%" cy="30%"><stop offset="0%" stop-color="#ffffff"/><stop offset="75%" stop-color="#d5dde8"/></radialGradient>'
     +'</defs>';
-  /* 格線 */
+  var letters="ABCDEFGHJKLMNOPQRST";
   for(var x=0;x<cols;x++){
-    var px=pad+x*cell;
-    s+='<line x1="'+px+'" y1="'+pad+'" x2="'+px+'" y2="'+(pad+cell*(rows-1))+'" stroke="#7a5a2e" stroke-width="'+(x===0?3:1.6)+'"/>';
+    var px=PAD+x*CELL;
+    s+='<line x1="'+px+'" y1="'+PAD+'" x2="'+px+'" y2="'+(PAD+CELL*(rows-1))+'" stroke="#7a5a2e" stroke-width="'+(x===0?3:1.6)+'"/>';
+    s+='<text x="'+px+'" y="'+(PAD-14)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5a2e">'+letters[x]+'</text>';
   }
   for(var y=0;y<rows;y++){
-    var py=pad+y*cell;
-    s+='<line x1="'+pad+'" y1="'+py+'" x2="'+(pad+cell*(cols-1))+'" y2="'+py+'" stroke="#7a5a2e" stroke-width="'+(y===0?3:1.6)+'"/>';
+    var py=PAD+y*CELL;
+    s+='<line x1="'+PAD+'" y1="'+py+'" x2="'+(PAD+CELL*(cols-1))+'" y2="'+py+'" stroke="#7a5a2e" stroke-width="'+(y===0?3:1.6)+'"/>';
+    s+='<text x="'+(PAD-16)+'" y="'+(py+5)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5a2e">'+(rows-y)+'</text>';
   }
-  /* 星位（只喺夠大嘅棋盤顯示） */
-  if(cols>=7&&rows>=5){
-    [[3,2],[cols-3,2],[3,rows-3],[cols-3,rows-3]].forEach(function(pt){
-      if(board[pt[1]]&&board[pt[1]][pt[0]]==="."){
-        s+='<circle cx="'+(pad+pt[0]*cell)+'" cy="'+(pad+pt[1]*cell)+'" r="4.5" fill="#7a5a2e"/>';
-      }
-    });
-  }
-  /* 棋子 */
   for(var yy=0;yy<rows;yy++) for(var xx=0;xx<cols;xx++){
     var v=board[yy][xx]; if(v===".") continue;
-    var cx=pad+xx*cell, cy=pad+yy*cell;
-    s+='<circle cx="'+cx+'" cy="'+(cy+2)+'" r="25" fill="rgba(60,40,10,.28)"/>';
-    s+='<circle cx="'+cx+'" cy="'+cy+'" r="25" fill="url(#'+(v==="B"?"gB":"gW")+')" stroke="'+(v==="B"?"#000":"#9fb0c4")+'" stroke-width="1"/>';
+    var cx=PAD+xx*CELL, cy=PAD+yy*CELL;
+    s+='<circle cx="'+cx+'" cy="'+(cy+2)+'" r="24" fill="rgba(60,40,10,.28)"/>';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="24" fill="url(#'+(v==="B"?"gB":"gW")+')" stroke="'+(v==="B"?"#000":"#9fb0c4")+'" stroke-width="1"/>';
     if(lastPt&&lastPt[0]===xx&&lastPt[1]===yy){
-      s+='<circle cx="'+cx+'" cy="'+cy+'" r="11" fill="none" stroke="#ffd400" stroke-width="4"/>';
+      s+='<circle cx="'+cx+'" cy="'+cy+'" r="10" fill="none" stroke="#ffd400" stroke-width="4"/>';
     }
     if(wrongPt&&wrongPt[0]===xx&&wrongPt[1]===yy){
       s+='<path d="M '+(cx-10)+' '+(cy-10)+' L '+(cx+10)+' '+(cy+10)+' M '+(cx+10)+' '+(cy-10)+' L '+(cx-10)+' '+(cy+10)+'" stroke="#e23b3b" stroke-width="5" stroke-linecap="round"/>';
     }
   }
-  /* 提示圈 */
   if(hintPts){
     hintPts.forEach(function(pt){
-      s+='<circle class="hint-ring" cx="'+(pad+pt[0]*cell)+'" cy="'+(pad+pt[1]*cell)+'" r="17"/>';
+      s+='<circle class="hint-ring" cx="'+(PAD+pt[0]*CELL)+'" cy="'+(PAD+pt[1]*CELL)+'" r="16"/>';
     });
   }
-  /* 鍵盤光圈 */
-  if(document.activeElement&&document.activeElement.id==="boardSvg"){
-    s+='<rect x="'+(pad+cursor.x*cell-27)+'" y="'+(pad+cursor.y*cell-27)+'" width="54" height="54" rx="10" fill="none" stroke="#0e9bd8" stroke-width="3" stroke-dasharray="7 5" pointer-events="none"/>';
+  if(showCursor){
+    s+='<rect x="'+(PAD+cursor.x*CELL-26)+'" y="'+(PAD+cursor.y*CELL-26)+'" width="52" height="52" rx="10" fill="none" stroke="#0e9bd8" stroke-width="3" stroke-dasharray="7 5" pointer-events="none"/>';
   }
-  /* 點擊區 */
-  for(var hy=0;hy<rows;hy++) for(var hx=0;hx<cols;hx++){
-    s+='<circle class="hit" data-x="'+hx+'" data-y="'+hy+'" cx="'+(pad+hx*cell)+'" cy="'+(pad+hy*cell)+'" r="27" fill="transparent"/>';
-  }
+  s+='<circle id="ghost" r="24" fill="rgba(20,20,20,.45)" style="display:none" pointer-events="none"/>';
   s+='</svg>';
   $("boardFrame").innerHTML=s;
-  var svg=$("boardSvg");
-  svg.addEventListener("click",function(e){
-    var t=e.target;
-    if(t&&t.classList&&t.classList.contains("hit")){
-      tryMove(parseInt(t.getAttribute("data-x"),10),parseInt(t.getAttribute("data-y"),10));
-    }
-  });
-  svg.addEventListener("keydown",function(e){
-    var p2=PROBLEMS[cur], r2=board.length, c2=board[0].length, handled=true;
-    if(e.key==="ArrowLeft") cursor.x=Math.max(0,cursor.x-1);
-    else if(e.key==="ArrowRight") cursor.x=Math.min(c2-1,cursor.x+1);
-    else if(e.key==="ArrowUp") cursor.y=Math.max(0,cursor.y-1);
-    else if(e.key==="ArrowDown") cursor.y=Math.min(r2-1,cursor.y+1);
-    else if(e.key==="Enter"||e.key===" "){ tryMove(cursor.x,cursor.y); }
-    else handled=false;
-    if(handled){ e.preventDefault(); renderBoard(); var n=$("boardSvg"); if(n) n.focus(); }
-  });
-  svg.addEventListener("focus",renderBoard);
-  svg.addEventListener("blur",function(){ setTimeout(renderBoard,0); });
+  if(hadFocus){ var n=$("boardSvg"); if(n) n.focus({preventScroll:true}); }
+}
+
+/* 座標換算：由螢幕座標搵最近交叉點 */
+function pointFromEvent(e){
+  var svg=$("boardSvg"); if(!svg) return null;
+  var rect=svg.getBoundingClientRect();
+  var rows=board.length, cols=board[0].length;
+  var W=PAD*2+CELL*(cols-1), H=PAD*2+CELL*(rows-1);
+  var vx=(e.clientX-rect.left)/rect.width*W;
+  var vy=(e.clientY-rect.top)/rect.height*H;
+  var gx=Math.round((vx-PAD)/CELL), gy=Math.round((vy-PAD)/CELL);
+  if(gx<0||gx>=cols||gy<0||gy>=rows) return null;
+  if(Math.abs(vx-(PAD+gx*CELL))>CELL*0.62||Math.abs(vy-(PAD+gy*CELL))>CELL*0.62) return null;
+  return [gx,gy];
 }
 
 function setMsg(html,cls){
   var m=$("msg"); m.innerHTML=html; m.className="msg"+(cls?" "+cls:"");
 }
 function updateMeta(){
-  $("metaMove").textContent=finished?"完成":("第 "+(moveNo+1)+" 手・黑棋");
+  var p=PROBLEMS[cur];
+  $("metaMove").textContent=finished?"完成":("黑棋第 "+(moveNo+1)+" / "+p.blackMoves+" 手（正解 "+p.plies+" 手）");
   $("metaMiss").textContent=misses;
   $("metaHint").textContent=hints;
   var n=Object.keys(solved).length;
@@ -469,7 +1029,7 @@ function renderList(){
     if(filter!=="all"&&p.level!==filter&&p.cat!==filter) return;
     html+='<button type="button" class="pbtn'+(i===cur?" on":"")+(solved[i]?" solved":"")+'" data-i="'+i+'">'
       +'<span class="done">✓</span>'
-      +'<span class="no">第 '+(i+1)+' 課・'+p.level+'・'+p.cat+'</span>'
+      +'<span class="no">第 '+(i+1)+' 課・'+p.level+'・'+p.cat+'・正解 '+p.plies+' 手</span>'
       +'<span class="t">'+p.title+'</span>'
       +'<span class="s">'+p.goal+'　'+("★".repeat(p.stars))+'</span>'
       +'</button>';
@@ -481,14 +1041,15 @@ function renderList(){
 }
 
 function loadProblem(i){
+  generation++;
   cur=(i+PROBLEMS.length)%PROBLEMS.length;
   var p=PROBLEMS[cur];
   board=parseRows(p.rows); node=p.tree; moveNo=0; misses=0; hints=0;
   busy=false; finished=false; hintPts=null; wrongPt=null; lastPt=null;
-  cursor={x:1,y:1}; startAt=Date.now();
-  $("badges").innerHTML='<span class="badge lv">'+p.level+'</span><span class="badge cat">'+p.chap+'</span><span class="badge">第 '+(cur+1)+' / '+PROBLEMS.length+' 課</span>';
+  cursor={x:1,y:1}; showCursor=false; startAt=Date.now();
+  $("badges").innerHTML='<span class="badge lv">'+p.level+'</span><span class="badge cat">'+p.chap+'</span><span class="badge">第 '+(cur+1)+' / '+PROBLEMS.length+' 課</span><span class="badge">正解 '+p.plies+' 手</span>';
   $("probTitle").textContent=p.title;
-  $("probSub").textContent=p.chap+"｜"+p.goal+"。諗清楚先落子。";
+  $("probSub").textContent=p.chap+"｜"+p.goal+"。有誘餌手，次序關鍵，諗清楚先落子。";
   $("stars").textContent="★".repeat(p.stars)+"☆".repeat(5-p.stars);
   $("explain").className="explain";
   setMsg("<b>黑先。</b>"+p.goal+"——點棋盤交叉點落子。");
@@ -501,7 +1062,7 @@ function finishProblem(viewed){
   var p=PROBLEMS[cur];
   if(!viewed&&!solved[cur]){
     solved[cur]=1; streak++;
-    var praise=(misses===0&&hints===0)?"一次過解到，漂亮！":(hints>0?"解到喇，下次試下唔用提示。":"解到喇！");
+    var praise=(misses===0&&hints===0)?"一次過讀通，漂亮！":(hints>0?"解到喇，下次試下唔用提示。":"解到喇！");
     setMsg("<b>正確！</b>"+praise+" 用時 "+fmtTime(Date.now()-startAt)+"。","good");
   }else if(viewed){
     setMsg("<b>答案路線行完。</b>睇完解說之後撳「重做」，自己行一次記得更牢。","good");
@@ -516,10 +1077,9 @@ function finishProblem(viewed){
 function tryMove(x,y){
   if(busy||finished) return;
   if(board[y][x]!=="."){ setMsg("嗰度已經有子，揀個空嘅交叉點。","bad"); return; }
-  var key=x+","+y;
-  var step=node?node[key]:null;
+  var gen=generation;
+  var step=node?node[x+","+y]:null;
   if(!step){
-    /* 錯步：顯示一下再退回 */
     var test=playMove(board,"B",x,y);
     misses++; streak=0; updateMeta();
     if(!test){
@@ -530,15 +1090,15 @@ function tryMove(x,y){
     var saved=board;
     board=test.board; wrongPt=[x,y]; lastPt=[x,y]; renderBoard();
     $("boardFrame").classList.add("shake");
-    setMsg("<b>唔係要點。</b>呢手唔啱，退回畀你再諗——先睇薄形、連接點同出路口。","bad");
+    setMsg("<b>唔係要點。</b>呢手可能係誘餌——直接打吃、救子往往幫對方。退回畀你再諗次序同連接點。","bad");
     setTimeout(function(){
+      if(gen!==generation) return;
       board=saved; wrongPt=null; lastPt=null; busy=false;
       $("boardFrame").classList.remove("shake");
       renderBoard();
-    },950);
+    },900);
     return;
   }
-  /* 正確 */
   busy=true; hintPts=null; wrongPt=null;
   var res=playMove(board,"B",x,y);
   board=res.board; lastPt=[x,y]; moveNo++; clickSound(); renderBoard(); updateMeta();
@@ -546,29 +1106,33 @@ function tryMove(x,y){
   if(step.w){
     setMsg("<b>黑棋好棋。</b>"+note+" 白棋應招中……");
     setTimeout(function(){
+      if(gen!==generation) return;
       var wr=playMove(board,"W",step.w[0],step.w[1]);
       if(wr){ board=wr.board; lastPt=step.w; clickSound(); }
       node=step.next; busy=false; renderBoard(); updateMeta();
       setMsg(note+" <b>輪到黑棋</b>，繼續落下一手。");
-    },620);
+    },600);
   }else{
     node=null; busy=false;
     setMsg("<b>黑棋好棋。</b>"+note,"good");
-    setTimeout(function(){ finishProblem(false); },450);
+    setTimeout(function(){ if(gen===generation) finishProblem(false); },450);
   }
 }
 
 function showHint(){
   if(busy||finished||!node) return;
+  var gen=generation;
   hints++; updateMeta();
   hintPts=Object.keys(node).map(function(k){ var a=k.split(","); return [parseInt(a[0],10),parseInt(a[1],10)]; });
   renderBoard();
-  setMsg("提示：閃緊藍圈嘅位置就係要點，諗下點解要落嗰度。");
-  setTimeout(function(){ hintPts=null; renderBoard(); },2400);
+  setMsg("提示：閃緊藍圈嘅位置就係要點，諗下點解次序要咁排。");
+  setTimeout(function(){ if(gen!==generation) return; hintPts=null; renderBoard(); },2400);
 }
 
 function showAnswer(){
   if(busy) return;
+  generation++;
+  var gen=generation;
   var p=PROBLEMS[cur];
   board=parseRows(p.rows); node=p.tree; moveNo=0; finished=false;
   hintPts=null; wrongPt=null; lastPt=null; busy=true;
@@ -576,6 +1140,7 @@ function showAnswer(){
   renderBoard(); updateMeta();
   setMsg("<b>答案路線：</b>黑棋逐步行畀你睇。");
   function stepOnce(){
+    if(gen!==generation) return;
     if(!node){ busy=false; finishProblem(true); return; }
     var key=Object.keys(node)[0], step=node[key];
     var a=key.split(","), bx=parseInt(a[0],10), by=parseInt(a[1],10);
@@ -584,27 +1149,62 @@ function showAnswer(){
     setMsg("<b>黑棋：</b>"+(step.note||""));
     if(step.w){
       setTimeout(function(){
+        if(gen!==generation) return;
         var wr=playMove(board,"W",step.w[0],step.w[1]);
         if(wr){ board=wr.board; lastPt=step.w; clickSound(); renderBoard(); }
         node=step.next;
-        setTimeout(stepOnce,750);
-      },750);
+        setTimeout(stepOnce,720);
+      },720);
     }else{
       node=null;
-      setTimeout(function(){ busy=false; finishProblem(true); },800);
+      setTimeout(function(){ if(gen!==generation) return; busy=false; finishProblem(true); },780);
     }
   }
-  setTimeout(stepOnce,500);
+  setTimeout(stepOnce,480);
 }
 
+/* ---------- 落子互動：pointerdown 直接落子，唔經 focus 重繪 ---------- */
+var frame=$("boardFrame");
+frame.addEventListener("pointerdown",function(e){
+  var pt=pointFromEvent(e);
+  if(!pt) return;
+  e.preventDefault();
+  var svg=$("boardSvg"); if(svg) svg.focus({preventScroll:true});
+  showCursor=false;
+  cursor={x:pt[0],y:pt[1]};
+  tryMove(pt[0],pt[1]);
+});
+frame.addEventListener("pointermove",function(e){
+  if(e.pointerType!=="mouse") return;
+  var ghost=$("ghost"); if(!ghost) return;
+  var pt=pointFromEvent(e);
+  if(!pt||busy||finished||board[pt[1]][pt[0]]!=="."){ ghost.style.display="none"; return; }
+  ghost.setAttribute("cx",PAD+pt[0]*CELL);
+  ghost.setAttribute("cy",PAD+pt[1]*CELL);
+  ghost.style.display="";
+});
+frame.addEventListener("pointerleave",function(){
+  var ghost=$("ghost"); if(ghost) ghost.style.display="none";
+});
+frame.addEventListener("keydown",function(e){
+  var rows=board.length, cols=board[0].length, handled=true;
+  showCursor=true;
+  if(e.key==="ArrowLeft") cursor.x=Math.max(0,cursor.x-1);
+  else if(e.key==="ArrowRight") cursor.x=Math.min(cols-1,cursor.x+1);
+  else if(e.key==="ArrowUp") cursor.y=Math.max(0,cursor.y-1);
+  else if(e.key==="ArrowDown") cursor.y=Math.min(rows-1,cursor.y+1);
+  else if(e.key==="Enter"||e.key===" "){ tryMove(cursor.x,cursor.y); }
+  else handled=false;
+  if(handled){ e.preventDefault(); renderBoard(); }
+});
+
 /* ---------- 控制 ---------- */
-$("btnPrev").addEventListener("click",function(){ if(!busy) loadProblem(cur-1); });
-$("btnNext").addEventListener("click",function(){ if(!busy) loadProblem(cur+1); });
-$("btnReset").addEventListener("click",function(){ if(!busy) loadProblem(cur); });
+$("btnPrev").addEventListener("click",function(){ loadProblem(cur-1); });
+$("btnNext").addEventListener("click",function(){ loadProblem(cur+1); });
+$("btnReset").addEventListener("click",function(){ loadProblem(cur); });
 $("btnHint").addEventListener("click",showHint);
 $("btnAnswer").addEventListener("click",showAnswer);
 $("btnRandom").addEventListener("click",function(){
-  if(busy) return;
   var pool=[];
   PROBLEMS.forEach(function(p,i){ if(!solved[i]&&i!==cur) pool.push(i); });
   if(!pool.length){ setMsg("<b>全部課題都解完喇！</b>可以重做任何一題，或者挑戰自己唔用提示再行一次。","good"); return; }
@@ -623,7 +1223,7 @@ Array.prototype.forEach.call($("filters").querySelectorAll(".fbtn"),function(btn
     renderList();
   });
 });
-timerId=setInterval(function(){
+setInterval(function(){
   if(!finished) $("metaTime").textContent=fmtTime(Date.now()-startAt);
 },500);
 
